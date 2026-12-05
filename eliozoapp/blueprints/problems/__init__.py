@@ -32,8 +32,12 @@ def getOlympiads():
         if 'olympiadCountry' in rr:
             country = rr['olympiadCountry']['value']
 
-        if olympiadCode not in ['AMO', 'NOL', 'SOL', 'VOL', 'IMOSHL']:
+        if olympiadCode not in ['AMO', 'NOL', 'SOL', 'VOL', 'TST', 'IMOSHL']:
             continue
+
+        if olympiadCode == 'TST' and country != 'LV':
+            continue
+
 
         olympiadEvents = []
         eventData = json.loads(getSPARQLOlympiadTimeIDs(country, olympiadCode))
