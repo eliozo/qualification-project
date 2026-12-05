@@ -1,38 +1,40 @@
 """Import olympiad problems from external Git problem repositories.
 
-The repositories to publish are listed in ``eliozoapp/problem_repositories.json``
-(this replaces the published Google Sheet that used to list the Markdown files).
-For every configured repository the importer
+The problem directories to publish are listed in ONE place,
+``worksheet-generation-with-llms/scripts/setup/rdf_problems.yaml`` (expanded by
+``problem_collections.py`` next to it; ``problems_to_turtle.py`` reads the same
+file). For every listed, published directory the importer
 
-  1. resolves a working copy: the configured ``local_checkout`` when it exists,
-     otherwise a shallow, sparse clone of ``git_url`` kept under
-     ``eliozoapp/data/problem_repos/<name>``;
-  2. finds ``<problembase>/<olympiad>/<event>/content_<lang>.md`` in each listed
-     olympiad, skipping ``exclude_events`` from the olympiad's ``config.json``
-     and from the repository entry. The file in the olympiad's ``default_lang``
-     is the master; other languages are translations;
-  3. converts each file to ``<event>-content_<lang>.ttl`` in the output directory
-     using the converter from the sibling ``worksheet-generation-with-llms``
-     checkout, and rejects files that yield no problems;
-  4. copies the images of every published event into one flat directory, which
-     Flask serves as ``/static/eliozo/images/`` when ``USE_REMOTE_STATIC`` is off.
+  1. resolves a working copy of its repository: the sibling checkout named like
+     the repository (``kapsitis/math`` -> ``<workspace>/math``, next to
+     ``worksheet-generation-with-llms``) when it exists, otherwise a shallow,
+     sparse clone kept under ``eliozoapp/data/problem_repos/<owner>-<repo>``;
+  2. takes ``<dir>/content_<master>.md`` (with its metadata) and the
+     ``content_<lang>.md`` of every ``markdown`` language (texts only);
+  3. converts each file to ``<dir>-content_<lang>.ttl`` in the output directory
+     using the converter from the ``worksheet-generation-with-llms`` checkout,
+     and rejects files that are missing or yield no problems;
+  4. copies the images next to those files (top level of each directory only,
+     so OCR intermediates in ``work/`` are skipped) into one flat directory,
+     which Flask serves as ``/static/eliozo/images/`` when ``USE_REMOTE_STATIC``
+     is off, and Nginx on the server (``--images-dir /var/www/html/eliozo/images``).
 
 Usage:
     python -m eliozo_dao.import_problems [--source auto|local|git]
                                          [--images-dir DIR | --no-images]
+                                         [--images-only]
 
 Afterwards rebuild the store with ``python -m eliozo_dao.load_rdf``.
 
-Environment overrides: ``ELIOZO_PROBLEM_REPOS`` (config file),
+Environment overrides: ``ELIOZO_PROBLEM_CONFIG`` (the YAML file),
 ``ELIOZO_IMAGES_DIR`` (image destination), ``WORKSHEET_GENERATION_ROOT``
-(checkout that provides the Markdown-to-Turtle converter).
+(checkout that provides rdf_problems.yaml and the Markdown-to-Turtle converter).
 """
 
 from __future__ import annotations
 
 import argparse
 import filecmp
-import json
 import os
 import re
 import shutil
@@ -44,17 +46,15 @@ from glob import glob
 
 _APP_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 
-DEFAULT_CONFIG = os.path.join(_APP_ROOT, "problem_repositories.json")
 PROBLEM_TTL_DIR = os.path.join(_APP_ROOT, "data", "problem_ttl")
 REPO_CACHE_DIR = os.path.join(_APP_ROOT, "data", "problem_repos")
 DEFAULT_IMAGES_DIR = os.path.join(_APP_ROOT, "eliozo", "static", "eliozo", "images")
 DEFAULT_WORKSHEET_ROOT = os.path.normpath(
     os.path.join(_APP_ROOT, "..", "..", "worksheet-generation-with-llms"))
+CONFIG_REL_PATH = os.path.join("scripts", "setup", "rdf_problems.yaml")
 
-CONTENT_FILE_RE = re.compile(r"^content_([a-z]{2})\.md$")
 IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".gif", ".svg")
 IMAGE_REF_RE = re.compile(r"!\[[^\]]*\]\(([^()\s/\\]+\.(?:png|jpe?g|gif|svg))\)", re.IGNORECASE)
-REPO_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 ELIOZO_PROBLEM = "http://www.dudajevagatve.lv/eliozo#Problem"
@@ -62,13 +62,15 @@ ELIOZO_PROBLEM = "http://www.dudajevagatve.lv/eliozo#Problem"
 
 @dataclass
 class RepoConfig:
-    name: str
+    name: str                       # cache directory name, e.g. kapsitis-math
     git_url: str | None
     branch: str
     local_checkout: str | None
-    problembase: str
-    olympiads: list[str]
-    exclude_events: list[str] = field(default_factory=list)
+    dirs: list = field(default_factory=list)   # problem_collections.ProblemDir, published only
+
+    @property
+    def sparse_paths(self):
+        return sorted({d.path for d in self.dirs})
 
 
 @dataclass(frozen=True)
@@ -89,34 +91,53 @@ class Discovery:
     content_files: list[ContentFile] = field(default_factory=list)
     images: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
 
 
-def load_config(path):
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    base = os.path.dirname(os.path.abspath(path))
-    repos = []
-    for entry in data.get("repositories", []):
-        name = entry.get("name", "")
-        if not REPO_NAME_RE.match(name):
-            raise ValueError(f"{path}: repository name {name!r} must match {REPO_NAME_RE.pattern}")
-        if not entry.get("olympiads"):
-            raise ValueError(f"{path}: repository {name!r} lists no 'olympiads'")
-        if not entry.get("git_url") and not entry.get("local_checkout"):
-            raise ValueError(f"{path}: repository {name!r} needs 'git_url' and/or 'local_checkout'")
-        local = entry.get("local_checkout")
-        repos.append(RepoConfig(
-            name=name,
-            git_url=entry.get("git_url"),
-            branch=entry.get("branch", "master"),
-            local_checkout=os.path.normpath(os.path.join(base, os.path.expanduser(local))) if local else None,
-            problembase=entry.get("problembase", "problembase"),
-            olympiads=list(entry["olympiads"]),
-            exclude_events=list(entry.get("exclude_events", [])),
-        ))
+def default_config_path(worksheet_root):
+    return os.environ.get("ELIOZO_PROBLEM_CONFIG") or os.path.join(worksheet_root, CONFIG_REL_PATH)
+
+
+def load_problem_collections(worksheet_root):
+    """Import ``problem_collections`` (the rdf_problems.yaml reader) from the checkout."""
+    setup_dir = os.path.join(worksheet_root, "scripts", "setup")
+    if not os.path.isfile(os.path.join(setup_dir, "problem_collections.py")):
+        raise RuntimeError(
+            f"problem_collections.py not found under {setup_dir}. Check out "
+            "worksheet-generation-with-llms next to qualification-project or set "
+            "WORKSHEET_GENERATION_ROOT.")
+    if setup_dir not in sys.path:
+        sys.path.insert(0, setup_dir)
+    import problem_collections
+    return problem_collections
+
+
+def load_config(path, worksheet_root=DEFAULT_WORKSHEET_ROOT):
+    """rdf_problems.yaml -> one RepoConfig per (repository, branch), published dirs only.
+
+    The local checkout of ``https://github.com/<owner>/<repo>`` is the sibling
+    directory ``<repo>`` of the worksheet-generation-with-llms checkout.
+    """
+    if not os.path.isfile(path):
+        raise ValueError(f"problem configuration not found: {path}")
+    pc = load_problem_collections(worksheet_root)
+    workspace = os.path.dirname(os.path.abspath(worksheet_root))
+    repos = {}
+    for d in pc.load_problem_dirs(path, published_only=True):
+        if not d.repo:
+            raise ValueError(f"{path}: collection {d.collection} has no repo")
+        key = (d.repo, d.branch)
+        if key not in repos:
+            parts = d.repo.rstrip("/").split("/")
+            name = "-".join(parts[-2:]) if len(parts) >= 2 else parts[-1]
+            if d.branch not in ("master", "main"):
+                name += "-" + re.sub(r"[^A-Za-z0-9._-]", "_", d.branch)
+            repos[key] = RepoConfig(name=name, git_url=d.repo + ".git", branch=d.branch,
+                                    local_checkout=os.path.join(workspace, parts[-1]))
+        repos[key].dirs.append(d)
     if not repos:
-        raise ValueError(f"{path}: no repositories configured")
-    return repos
+        raise ValueError(f"{path}: no published problem directories")
+    return list(repos.values())
 
 
 # --------------------------------------------------------------------------- #
@@ -160,7 +181,7 @@ def sync_git_checkout(repo, target):
     (kapsitis/math is ~550 MB at HEAD, its problembase ~100 MB), so only the
     configured paths are ever downloaded. Needs git >= 2.27.
     """
-    sparse_paths = [f"{repo.problembase}/{o}" for o in repo.olympiads]
+    sparse_paths = repo.sparse_paths
     if os.path.isdir(os.path.join(target, ".git")):
         origin = subprocess.run(["git", "-C", target, "remote", "get-url", "origin"],
                                 capture_output=True, text=True).stdout.strip()
@@ -188,23 +209,12 @@ def sync_git_checkout(repo, target):
 #  Discovery
 # --------------------------------------------------------------------------- #
 
-def read_olympiad_config(olympiad_dir):
-    path = os.path.join(olympiad_dir, "config.json")
-    if not os.path.isfile(path):
-        raise ValueError(f"{path} is missing; it must define at least 'default_lang'")
-    with open(path, encoding="utf-8") as f:
-        cfg = json.load(f)
-    if not cfg.get("default_lang"):
-        raise ValueError(f"{path} does not define 'default_lang'")
-    return cfg
-
-
 def _find_images(event_dir):
-    found = []
-    for dirpath, _dirnames, filenames in os.walk(event_dir):
-        found.extend(os.path.join(dirpath, n) for n in filenames
-                     if n.lower().endswith(IMAGE_EXTENSIONS))
-    return sorted(found)
+    """Images at the top level of the directory (the Markdown links bare file names;
+    subdirectories such as work/ hold intermediate files)."""
+    return sorted(os.path.join(event_dir, n) for n in os.listdir(event_dir)
+                  if n.lower().endswith(IMAGE_EXTENSIONS)
+                  and os.path.isfile(os.path.join(event_dir, n)))
 
 
 def _missing_image_refs(content_files, images):
@@ -221,36 +231,29 @@ def _missing_image_refs(content_files, images):
 
 
 def discover(checkout, repo):
-    result = Discovery()
-    for olympiad in repo.olympiads:
-        olympiad_dir = os.path.join(checkout, repo.problembase, olympiad)
-        if not os.path.isdir(olympiad_dir):
-            raise ValueError(f"[{repo.name}] olympiad directory not found: {olympiad_dir}")
-        cfg = read_olympiad_config(olympiad_dir)
-        default_lang = cfg["default_lang"]
-        excluded = set(cfg.get("exclude_events", [])) | set(repo.exclude_events)
+    """The content files and images of the repository's listed directories.
 
-        for event in sorted(os.listdir(olympiad_dir)):
-            event_dir = os.path.join(olympiad_dir, event)
-            if event in excluded or not os.path.isdir(event_dir):
-                continue
-            found = []
-            for name in sorted(os.listdir(event_dir)):
-                m = CONTENT_FILE_RE.match(name)
-                if m:
-                    found.append(ContentFile(olympiad, event, m.group(1),
-                                             m.group(1) == default_lang,
-                                             os.path.join(event_dir, name)))
-            if not found:
-                continue
-            if not any(cf.is_master for cf in found):
-                result.warnings.append(
-                    f"{olympiad}/{event}: no content_{default_lang}.md, so its translations "
-                    "are imported without problem metadata")
-            images = _find_images(event_dir)
-            result.content_files.extend(found)
-            result.images.extend(images)
-            result.warnings.extend(_missing_image_refs(found, images))
+    A listed directory or content file that does not exist is an error (a typo
+    in rdf_problems.yaml must not silently drop an olympiad year).
+    """
+    result = Discovery()
+    for d in repo.dirs:
+        event_dir = os.path.join(checkout, *d.rel_path.split("/"))
+        if not os.path.isdir(event_dir):
+            result.errors.append(f"[{repo.name}] {d.rel_path}: directory not found "
+                                 "(listed in rdf_problems.yaml)")
+            continue
+        found = []
+        for lang, is_master in d.languages:
+            path = os.path.join(event_dir, f"content_{lang}.md")
+            if os.path.isfile(path):
+                found.append(ContentFile(d.collection, d.dir_name, lang, is_master, path))
+            else:
+                result.errors.append(f"[{repo.name}] {d.rel_path}/content_{lang}.md not found")
+        images = _find_images(event_dir)
+        result.content_files.extend(found)
+        result.images.extend(images)
+        result.warnings.extend(_missing_image_refs(found, images))
     return result
 
 
@@ -347,8 +350,9 @@ def copy_images(images, dest_dir):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", default=os.environ.get("ELIOZO_PROBLEM_REPOS", DEFAULT_CONFIG),
-                        help="Repository list (default: %(default)s)")
+    parser.add_argument("--config", default=None,
+                        help="Problem directory list (default: $ELIOZO_PROBLEM_CONFIG or "
+                             "<worksheet-generation-with-llms>/" + CONFIG_REL_PATH.replace(os.sep, "/") + ")")
     parser.add_argument("--source", choices=["auto", "local", "git"], default="auto",
                         help="auto: local_checkout if present, else clone (default); "
                              "local: only local checkouts; git: always clone/update git_url")
@@ -358,11 +362,18 @@ def main(argv=None):
     images.add_argument("--images-dir", default=os.environ.get("ELIOZO_IMAGES_DIR", DEFAULT_IMAGES_DIR),
                         help="Flat directory to copy problem images into (default: %(default)s)")
     images.add_argument("--no-images", action="store_true", help="Do not copy images")
+    parser.add_argument("--images-only", action="store_true",
+                        help="Only copy the images (no conversion; the TTL files are left alone)")
     args = parser.parse_args(argv)
+    if args.images_only and args.no_images:
+        parser.error("--images-only and --no-images exclude each other")
 
     try:
-        repos = load_config(args.config)
-        converter = load_converter(os.environ.get("WORKSHEET_GENERATION_ROOT", DEFAULT_WORKSHEET_ROOT))
+        worksheet_root = os.environ.get("WORKSHEET_GENERATION_ROOT", DEFAULT_WORKSHEET_ROOT)
+        config = args.config or default_config_path(worksheet_root)
+        print(f"problem directories: {config}")
+        repos = load_config(config, worksheet_root)
+        converter = None if args.images_only else load_converter(worksheet_root)
         found = Discovery()
         for repo in repos:
             checkout = resolve_checkout(repo, args.source)
@@ -371,12 +382,15 @@ def main(argv=None):
             found.content_files.extend(d.content_files)
             found.images.extend(d.images)
             found.warnings.extend(d.warnings)
+            found.errors.extend(d.errors)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    print(f"converting {len(found.content_files)} file(s) into {args.output}")
-    failures = convert_all(found.content_files, args.output, converter)
+    failures = list(found.errors)
+    if not args.images_only:
+        print(f"converting {len(found.content_files)} file(s) into {args.output}")
+        failures += convert_all(found.content_files, args.output, converter)
 
     if not args.no_images:
         copied, unchanged, conflicts = copy_images(found.images, args.images_dir)
@@ -390,7 +404,7 @@ def main(argv=None):
     if failures:
         print(f"{len(failures)} file(s) failed; see above", file=sys.stderr)
         return 1
-    print("done. Now rebuild the store: python -m eliozo_dao.load_rdf")
+    print("done." if args.images_only else "done. Now rebuild the store: python -m eliozo_dao.load_rdf")
     return 0
 
 

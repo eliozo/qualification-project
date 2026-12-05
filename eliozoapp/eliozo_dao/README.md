@@ -33,26 +33,34 @@ The header of `requirements.txt` explains how to refresh the pins.
 
 ## Importing problems from Git repositories
 
-Problems are published from Git problem repositories listed in
-[`eliozoapp/problem_repositories.json`](../problem_repositories.json) — one
-entry per repository, each naming the olympiad directories to publish:
+The problem directories to publish are listed in ONE place:
+[`worksheet-generation-with-llms/scripts/setup/rdf_problems.yaml`](https://github.com/eliozo/worksheet-generation-with-llms/blob/main/scripts/setup/rdf_problems.yaml)
+(its header documents the format). The same file drives `problems_to_turtle.py`
+there, the TTL conversion here and the image copying; `problem_collections.py`
+next to it is the only code that expands it. For example
 
-```json
-{
-  "name": "kapsitis-math",
-  "git_url": "https://github.com/kapsitis/math.git",
-  "branch": "master",
-  "local_checkout": "../../math",
-  "problembase": "problembase",
-  "olympiads": ["BOOK.BBK", "LV.AMO", "LV.NOL", "LV.SOL", "LV.VOL", "WW.IMO"],
-  "exclude_events": ["bbk2012-part1"]
-}
+```yaml
+defaults:
+  repo: https://github.com/kapsitis/math
+  branch: master
+  base_path: problembase
+  master: lv
+collections:
+  LV.TST:
+    years: 2015-2021
+    skip: [2019, 2020]
 ```
 
-Every `<problembase>/<olympiad>/<event>/content_<lang>.md` is published.
-The olympiad's own `config.json` decides which language is the master
-(`default_lang`) and may list `exclude_events`; the entry above adds to those.
-Adding another repository is just another entry. No Google Sheet is involved.
+publishes `problembase/LV.TST/lv-tst-2015`, …, `lv-tst-2021` (other folders
+there, such as `_bak_2012`, are ignored). From every listed directory the
+importer takes `content_<master>.md` (with metadata), the `content_<lang>.md`
+of each `markdown` language (texts only) and the images at its top level
+(subfolders such as the OCR `work/` are skipped). A listed directory or
+content file that does not exist fails the import. Per-olympiad
+`config.json` files in the problem repository are not used.
+
+The local checkout of `https://github.com/<owner>/<repo>` is the sibling folder
+`<repo>` of `worksheet-generation-with-llms` (e.g. `workspace/math`).
 
 ```bash
 python -m eliozo_dao.import_problems
@@ -60,16 +68,18 @@ python -m eliozo_dao.import_problems
 
 | Option | Default | Effect |
 |---|---|---|
-| `--source auto` | ✓ | use `local_checkout` if it exists (uncommitted edits included), else clone `git_url` |
-| `--source git` | | always use a shallow, sparse clone in `data/problem_repos/<name>` (Jenkins) |
+| `--source auto` | ✓ | use the sibling checkout if it exists (uncommitted edits included), else clone the repository |
+| `--source git` | | always use a shallow, sparse clone in `data/problem_repos/<owner>-<repo>` (Jenkins) |
 | `--source local` | | only local checkouts; fail if one is missing |
 | `--output DIR` | `data/problem_ttl` | where the TTL files go (old `*.ttl` there are removed) |
 | `--images-dir DIR` | `eliozo/static/eliozo/images` | flat image directory (`ELIOZO_IMAGES_DIR`) |
 | `--no-images` | | skip copying images |
+| `--images-only` | | only copy the images (no conversion; used by the Jenkins `copy_images` job) |
+| `--config FILE` | `rdf_problems.yaml` | another directory list (`ELIOZO_PROBLEM_CONFIG`) |
 
 The importer exits non-zero if any content file yields no problems (for
 example a `404: Not Found` body), and warns about image links in the Markdown
-whose file is missing. The converter itself is imported from the sibling
+whose file is missing. The YAML reader and the converter are imported from the sibling
 `worksheet-generation-with-llms` checkout (`WORKSHEET_GENERATION_ROOT`).
 
 ## Importing RDF data
