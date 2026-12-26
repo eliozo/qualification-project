@@ -50,7 +50,7 @@ msgstr "Filters"
 msgid "Archive"
 msgstr "Archive"
 
-#: navigation.py:89 templates/stats_propertycounts.html:14
+#: navigation.py:89
 msgid "Olympiads"
 msgstr "Olympiads"
 
@@ -539,7 +539,7 @@ msgstr "Entered"
 msgid "Solved"
 msgstr "Solved"
 
-#: templates/stats_propertycounts.html:7
+#: templates/stats_propertycounts.html:13
 msgid ""
 "Metadata properties (problem classification types) and the number of "
 "problems using them."
@@ -547,54 +547,49 @@ msgstr ""
 "Metadata properties (problem classification types) and the number of "
 "problems using them."
 
-#: templates/stats_propertycounts.html:8
+#: templates/stats_propertycounts.html:14
 msgid "The metadata properties are described"
 msgstr "The metadata properties are described"
 
-#: templates/stats_propertycounts.html:8
+#: templates/stats_propertycounts.html:14
 msgid "in the ontology"
 msgstr "in the ontology"
 
-#: templates/stats_propertycounts.html:13
-#: templates/stats_propertycounts.html:45
-msgid "Property Name"
-msgstr "Property Name"
+#: templates/stats_propertycounts.html:23
+msgid "Problems by number of assigned values"
+msgstr "Problems by number of assigned values"
 
-#: templates/stats_propertycounts.html:16
-msgid "Olympiad problems"
-msgstr "Olympiad problems"
+#: templates/stats_propertycounts.html:34
+msgid "Contests"
+msgstr "Contests"
 
-#: templates/stats_propertycounts.html:17
-msgid "Take-home"
-msgstr "Take-home"
+#: templates/stats_propertycounts.html:34
+msgid "Non-olympiad contests"
+msgstr "Non-olympiad contests"
 
-#: templates/stats_propertycounts.html:19
-msgid "Take-home contests and problem sets"
-msgstr "Take-home contests and problem sets"
+#: templates/stats_propertycounts.html:36
+msgid "Other problems"
+msgstr "Other problems"
 
-#: templates/stats_propertycounts.html:20
+#: templates/stats_propertycounts.html:48
+msgid "Values in the taxonomy"
+msgstr "Values in the taxonomy"
+
+#: templates/stats_propertycounts.html:49
+msgid "Taxonomy values used"
+msgstr "Taxonomy values used"
+
+#: templates/stats_propertycounts.html:50
+msgid "Used values not in the taxonomy"
+msgstr "Used values not in the taxonomy"
+
+#: templates/stats_propertycounts.html:35
 msgid "Textbooks"
 msgstr "Textbooks"
 
-#: templates/stats_propertycounts.html:22
+#: templates/stats_propertycounts.html:35
 msgid "Problems from textbooks"
 msgstr "Problems from textbooks"
-
-#: templates/stats_propertycounts.html:23
-msgid "Training"
-msgstr "Training"
-
-#: templates/stats_propertycounts.html:25
-msgid "Training examples and miscellaneous"
-msgstr "Training examples and miscellaneous"
-
-#: templates/stats_propertycounts.html:39
-msgid "Number of metadata attribute values"
-msgstr "Number of metadata attribute values"
-
-#: templates/stats_propertycounts.html:46
-msgid "Number of Values"
-msgstr "Number of Values"
 
 #: templates/topics_table.html:8
 #, fuzzy

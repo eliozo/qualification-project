@@ -46,65 +46,54 @@ def getSPARQLProblemSolvedCounts():
     return sparql_query(query)
 
 
-def getSPARQLPropertyCount(arg):
-    queryTemplate = """PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-    PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
+# RDF class (and, for SKOS trees, the level) with the taxonomy of each metadata
+# property. ``suggestedGrade`` has none: grades are plain numbers.
+_TAXONOMY_PATTERNS = {
+    'questionType': '?value a eliozo:Question .',
+    'domain': '?value a eliozo:Domain . FILTER NOT EXISTS { ?value skos:broader ?parent }',
+    'subdomain': '?value a eliozo:Domain ; skos:broader ?parent .',
+    'topic': '?value a eliozo:Topic .',
+    'method': '?value a eliozo:Method .',
+    'concepts': '?value a eliozo:Concept .',
+    'olympiad': '?value a eliozo:Olympiad .',
+}
 
-    SELECT ?sourceType (COUNT(DISTINCT ?problem) AS ?ProblemCount)
-    WHERE {{
-    ?problem rdf:type eliozo:Problem ;
-            {propertyClause}
-            eliozo:olympiadType ?sourceType .
-    }}
-    GROUP BY ?sourceType"""
-    if arg == 'total':
-        actual_query = queryTemplate.format(propertyClause='')
-    else:
-        actual_query = queryTemplate.format(propertyClause=f'eliozo:{arg} ?dummy ; ')
-    return sparql_query(actual_query)
+_STATS_PREFIXES = """PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
+"""
 
 
-def getSPARQLActualValueCount(arg):
-    queryTemplate = """PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-    PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
+def getSPARQLValueDistribution(prop):
+    """Number of problems by collection and by how many values of ``prop`` they have.
 
-    SELECT (COUNT(DISTINCT ?tt) AS ?ValueCount)
-    WHERE {{
-    ?problem rdf:type eliozo:Problem ;
-            eliozo:{propertyName} ?tt .
-    }}"""
-    return sparql_query(queryTemplate.format(propertyName=arg))
-
-
-def getSPARQLMaxValueCount(arg):
-    queryTemplate = """PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-    PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
-
-    SELECT (COUNT(DISTINCT ?vv) AS ?MaxCount)
-    WHERE {{
-    ?vv rdf:type eliozo:{propType} .
-    }}
+    Covers every problem in the store; problems without the property have
+    ``valueCount`` 0. ``country`` and ``code`` are unbound for textbook problems.
     """
+    return sparql_query(_STATS_PREFIXES + f"""
+SELECT ?country ?code ?olympiadType ?valueCount (COUNT(?problem) AS ?ProblemCount)
+WHERE {{
+  {{
+    SELECT ?problem ?country ?code ?olympiadType (COUNT(DISTINCT ?value) AS ?valueCount)
+    WHERE {{
+      ?problem a eliozo:Problem .
+      OPTIONAL {{ ?problem eliozo:country ?country }}
+      OPTIONAL {{ ?problem eliozo:olympiadCode ?code }}
+      OPTIONAL {{ ?problem eliozo:olympiadType ?olympiadType }}
+      OPTIONAL {{ ?problem eliozo:{prop} ?value }}
+    }}
+    GROUP BY ?problem ?country ?code ?olympiadType
+  }}
+}}
+GROUP BY ?country ?code ?olympiadType ?valueCount""")
 
-    if arg == 'questionType':
-        propType = 'Question'
-    elif arg == 'method':
-        propType = 'Method'
-    elif arg == 'topic':
-        propType = 'Topic'
-    elif arg == 'subdomain':
-        propType = 'Domain'
-    elif arg == 'concepts':
-        propType = 'Concept'
-    elif arg == 'olympiad':
-        propType = 'Olympiad'
-    else:
-        propType = 'Question'
 
-    return sparql_query(queryTemplate.format(propType=propType))
+def getSPARQLUsedValues(prop):
+    """Distinct values of ``prop`` over all problems (IRIs or literals)."""
+    return sparql_query(_STATS_PREFIXES + f"""
+SELECT DISTINCT ?value WHERE {{ ?problem a eliozo:Problem ; eliozo:{prop} ?value . }}""")
+
+
+def getSPARQLTaxonomyValues(prop):
+    """IRIs of all values the taxonomy offers for ``prop`` (a key of _TAXONOMY_PATTERNS)."""
+    return sparql_query(_STATS_PREFIXES + f"""
+SELECT DISTINCT ?value WHERE {{ {_TAXONOMY_PATTERNS[prop]} }}""")

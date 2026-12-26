@@ -51,7 +51,7 @@ msgstr "Filtri"
 msgid "Archive"
 msgstr "Arhīvs"
 
-#: navigation.py:89 templates/stats_propertycounts.html:14
+#: navigation.py:89
 msgid "Olympiads"
 msgstr "Olimpiādes"
 
@@ -542,7 +542,7 @@ msgstr "Ievadīti"
 msgid "Solved"
 msgstr "Atrisināti"
 
-#: templates/stats_propertycounts.html:7
+#: templates/stats_propertycounts.html:13
 msgid ""
 "Metadata properties (problem classification types) and the number of "
 "problems using them."
@@ -550,54 +550,49 @@ msgstr ""
 "Katram metadatu atribūtam (uzdevumu klasifikācijas veidam) norādīts "
 "uzdevumu skaits, kuros tas lietots."
 
-#: templates/stats_propertycounts.html:8
+#: templates/stats_propertycounts.html:14
 msgid "The metadata properties are described"
 msgstr "Metadatu atribūti aprakstīti"
 
-#: templates/stats_propertycounts.html:8
+#: templates/stats_propertycounts.html:14
 msgid "in the ontology"
 msgstr "ontoloģijā"
 
-#: templates/stats_propertycounts.html:13
-#: templates/stats_propertycounts.html:45
-msgid "Property Name"
-msgstr "Atribūta nosaukums"
+#: templates/stats_propertycounts.html:23
+msgid "Problems by number of assigned values"
+msgstr "Uzdevumu skaits pēc piešķirto vērtību skaita"
 
-#: templates/stats_propertycounts.html:16
-msgid "Olympiad problems"
-msgstr "Olimpiāžu uzdevumi"
-
-#: templates/stats_propertycounts.html:17
-msgid "Take-home"
+#: templates/stats_propertycounts.html:34
+msgid "Contests"
 msgstr "Konkursi"
 
-#: templates/stats_propertycounts.html:19
-msgid "Take-home contests and problem sets"
-msgstr "Konkursi un uzdevumu komplekti"
+#: templates/stats_propertycounts.html:34
+msgid "Non-olympiad contests"
+msgstr "Konkursi, kas nav olimpiādes"
 
-#: templates/stats_propertycounts.html:20
+#: templates/stats_propertycounts.html:36
+msgid "Other problems"
+msgstr "Citi uzdevumi"
+
+#: templates/stats_propertycounts.html:48
+msgid "Values in the taxonomy"
+msgstr "Vērtību skaits taksonomijā"
+
+#: templates/stats_propertycounts.html:49
+msgid "Taxonomy values used"
+msgstr "Izmantotās taksonomijas vērtības"
+
+#: templates/stats_propertycounts.html:50
+msgid "Used values not in the taxonomy"
+msgstr "Izmantotās vērtības ārpus taksonomijas"
+
+#: templates/stats_propertycounts.html:35
 msgid "Textbooks"
 msgstr "Mācību grāmatas"
 
-#: templates/stats_propertycounts.html:22
+#: templates/stats_propertycounts.html:35
 msgid "Problems from textbooks"
 msgstr "Uzdevumi no mācību grāmatām"
-
-#: templates/stats_propertycounts.html:23
-msgid "Training"
-msgstr "Treniņuzdevumi"
-
-#: templates/stats_propertycounts.html:25
-msgid "Training examples and miscellaneous"
-msgstr "Treniņuzdevumi un citi"
-
-#: templates/stats_propertycounts.html:39
-msgid "Number of metadata attribute values"
-msgstr "Metadatu atribūtu vērtību skaits"
-
-#: templates/stats_propertycounts.html:46
-msgid "Number of Values"
-msgstr "Atribūtu vērtību skaits"
 
 #: templates/topics_table.html:8
 #, fuzzy

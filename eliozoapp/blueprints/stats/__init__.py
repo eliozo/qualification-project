@@ -3,9 +3,9 @@ from flask import Blueprint, render_template, json
 from eliozo_dao.stats_repository import (
     getSPARQLProblemCounts,
     getSPARQLProblemSolvedCounts,
-    getSPARQLPropertyCount,
-    getSPARQLActualValueCount,
-    getSPARQLMaxValueCount
+    getSPARQLValueDistribution,
+    getSPARQLUsedValues,
+    getSPARQLTaxonomyValues
 )
 
 
@@ -50,60 +50,68 @@ def getProblemCounts():
     return render_template('stats_problemcounts.html', **template_context)
 
 
+# Rows that are always shown in the property tables, even without problems.
+# Any other olympiad found in the store gets its own row after LATVIAN_OLYMPIADS.
+LATVIAN_OLYMPIADS = ['LV.AMO', 'LV.SOL', 'LV.NOL', 'LV.VOL', 'LV.TST']
+CONTESTS = 'Contest'    # eliozo:olympiadType of non-olympiad contests
+BOOKS = 'Book'          # eliozo:olympiadType of textbook problems
+OTHER = 'Other'         # problems that fit no other row
+
+PROPERTIES = ['questionType', 'domain', 'subdomain', 'topic', 'method', 'concepts',
+              'olympiad', 'suggestedGrade']
+
+# suggestedGrade has no taxonomy in the RDF data; these are the school grades.
+SCHOOL_GRADES = {str(grade) for grade in range(1, 13)}
+
+
+def _bindings(resultStr):
+    return json.loads(resultStr)['results']['bindings']
+
+
+def _collection(item):
+    """The table row to which a group of problems belongs."""
+    olympiadType = item.get('olympiadType', {}).get('value')
+    if olympiadType in (CONTESTS, BOOKS):
+        return olympiadType
+    if 'country' in item and 'code' in item:
+        return f"{item['country']['value']}.{item['code']['value']}"
+    return OTHER
+
+
+def _valueNames(resultStr):
+    """Values without namespace: some properties store IRIs, others plain names."""
+    return {item['value']['value'].rsplit('#', 1)[-1] for item in _bindings(resultStr)}
+
+
+def _propertyStatistics(prop):
+    # collection -> number of problems with 0, 1, 2 and 3+ values
+    counts = {name: [0, 0, 0, 0] for name in LATVIAN_OLYMPIADS + [CONTESTS, BOOKS]}
+    for item in _bindings(getSPARQLValueDistribution(prop)):
+        row = counts.setdefault(_collection(item), [0, 0, 0, 0])
+        row[min(int(item['valueCount']['value']), 3)] += int(item['ProblemCount']['value'])
+
+    last = [CONTESTS, BOOKS, OTHER]
+    others = sorted(name for name in counts if name not in LATVIAN_OLYMPIADS + last)
+    order = LATVIAN_OLYMPIADS + others + [name for name in last if name in counts]
+
+    used = _valueNames(getSPARQLUsedValues(prop))
+    if prop == 'suggestedGrade':
+        taxonomy = SCHOOL_GRADES
+    else:
+        taxonomy = _valueNames(getSPARQLTaxonomyValues(prop))
+    return {
+        'name': prop,
+        'rows': [(name, counts[name]) for name in order],
+        'taxonomy_values': len(taxonomy),
+        'taxonomy_values_used': len(used & taxonomy),
+        'other_values_used': len(used - taxonomy),
+    }
+
+
 @stats_bp.route('/property_counts', methods=['GET', 'POST'])
 def getPropertyCounts():
-    properties = ['questionType', 'domain', 'subdomain', 'topic', 'method', 'concepts', 'olympiad', 'suggestedGrade', 'total']
-    problem_counts = dict()
-    actual_values = dict()
-    max_values = dict()
-
-    values_total = 0
-    maxvalues_total = 0
-    for prop in properties:
-        propResultStr = getSPARQLPropertyCount(prop)
-        propResultJson = json.loads(propResultStr)
-        current_counts = {'olympiads': 0, 'takehome': 0, 'textbooks': 0, 'training': 0}
-        for item in propResultJson['results']['bindings']:
-            kk = item["sourceType"]["value"]
-            vv = int(item["ProblemCount"]["value"])
-
-            if kk == 'RegionalOrOpen':
-                current_counts['olympiads'] = current_counts['olympiads'] + vv
-            elif kk == 'National':
-                current_counts['olympiads'] = current_counts['olympiads'] + vv
-            elif kk == 'International':
-                current_counts['olympiads'] = current_counts['olympiads'] + vv
-            elif kk == 'Book': 
-                current_counts['textbooks'] = current_counts['textbooks'] + vv
-        problem_counts[prop] = current_counts
-
-        propActualStr = getSPARQLActualValueCount(prop)
-        propActualJson = json.loads(propActualStr)
-        for item in propActualJson['results']['bindings']:
-            vv = int(item["ValueCount"]["value"])
-        actual_values[prop] = vv
-        values_total += vv
-
-        if prop == 'domain':
-            vv = 4 # Alg, Comb, Geom, NT
-        elif prop == 'suggestedGrade':
-            vv = 8
-        else:
-            propMaxStr = getSPARQLMaxValueCount(prop)
-            propMaxJson = json.loads(propMaxStr)
-            for item in propMaxJson['results']['bindings']:
-                vv = int(item["MaxCount"]["value"])
-        max_values[prop] = vv
-        maxvalues_total += vv
-
-    actual_values['total'] = values_total
-    max_values['total'] = maxvalues_total
-
     template_context = {
-        'properties': properties,
-        'problem_counts': problem_counts,
-        'actual_values': actual_values,
-        'max_values': max_values,
+        'properties': [_propertyStatistics(prop) for prop in PROPERTIES],
         'navlinks': [
             {'title':'Statistics'}, 
             {'url':'stats_bp.getPropertyCounts', 'title':'Property Count'}
