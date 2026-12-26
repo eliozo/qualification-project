@@ -11,11 +11,11 @@ def _content_doc_item(doc, lang):
             'endpoint': 'references_bp.getContentPage', 'url_params': {'docname': doc}}
 
 
-def _advanced_search_menu(lang):
-    """'Advanced Search': only a navigation node (no page of its own) with the
+def _ontology_menu(lang):
+    """'Ontology': only a navigation node (no page of its own) with the
     introduction to the ontology first and the classifier documents after it."""
     return {
-        'label': _('Advanced Search'),
+        'label': _('Ontology'),
         'children': [
             {'label': content_doc_title('ontology', lang) or 'ontology',
              'endpoint': 'references_bp.getOntology'},
@@ -67,7 +67,7 @@ def get_navigation():
     - url_params: Parameters for url_for (optional)
     - active_key: Key to match against 'active' variable in template
     - children: List of sub-items (optional); a child may have children of its own
-      (a nested menu, e.g. Info > Advanced Search > Question Types)
+      (a nested menu, e.g. Info > Ontology > Question Types)
     - condition: Boolean to determine visibility (optional, default True)
     """
     
@@ -132,8 +132,9 @@ def get_navigation():
             'children': [
                 _content_doc_item(ABOUT_PROJECT_DOC, lang),
                 _plain_search_menu(),
-                _advanced_search_menu(lang),
-                _content_doc_item(ABOUT_ADVANCED_SEARCH_DOC, lang),
+                _ontology_menu(lang),
+                {'label': _('Advanced Search'), 'endpoint': 'references_bp.getContentPage',
+                 'url_params': {'docname': ABOUT_ADVANCED_SEARCH_DOC}},
             ]
         }
     ]

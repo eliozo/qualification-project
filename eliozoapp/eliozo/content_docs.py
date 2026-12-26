@@ -19,7 +19,7 @@ ABOUT_ADVANCED_SEARCH_DOC = 'about_advanced_search'
 
 # The introduction to the ontology and the documents of the classifiers, in the
 # order of the table in ontology/content_*.md. They are the leaves of the nested
-# menu "Info > Advanced Search" (the node itself opens no document).
+# menu "Info > Ontology" (the node itself opens no document).
 ONTOLOGY_DOC = 'ontology'
 ONTOLOGY_SUBPAGES = [
     'ontology_topics',

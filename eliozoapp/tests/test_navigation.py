@@ -1,4 +1,4 @@
-"""The nested Info > Plain Search / Advanced Search > ... menus, on every page."""
+"""The nested Info > Plain Search / Ontology > ... menus, on every page."""
 
 import re
 
@@ -21,7 +21,7 @@ def _submenus(html):
 
 
 def _submenu(html):
-    """The Advanced Search (ontology) nested menu."""
+    """The Ontology nested menu."""
     menus = [m for m in _submenus(html) if '/ontology"' in m]
     assert menus, 'no nested menu'
     return menus[0]
@@ -36,7 +36,7 @@ def test_ontology_menu_lists_the_intro_and_its_siblings(client):
     html = client.get('/content/search_by_keyword').get_data(as_text=True)
     menu = _submenu(html)
     # No page of its own: the label is the toggle button, not a link
-    assert re.search(r'<button[^>]*nav-submenu-label[^>]*>\s*Paplašinātā meklēšana', menu)
+    assert re.search(r'<button[^>]*nav-submenu-label[^>]*>\s*Ontoloģija', menu)
     links = _links(menu)
     assert links[0] == ('/ontology', 'Ievads ontoloģijā')
     assert ('/content/ontology_question_types', 'Jautājumu tipi') in links
@@ -51,7 +51,7 @@ def test_ontology_menu_is_unfolded_on_a_subpage(client):
     assert 'aria-expanded="true"' in menu
     assert not re.search(r'<ul class="nav-submenu-list"[^>]*\bhidden\b', menu)
     assert re.search(r'<li class="current">\s*<a href="/content/ontology_question_types">Question types</a>', menu)
-    # Breadcrumb: Info > Advanced Search > Question types
+    # Breadcrumb: Info > Ontology > Question types
     assert re.search(r'<b>Question types</b>', html)
 
 
@@ -64,7 +64,7 @@ def test_info_menu_starts_with_the_project_and_ends_with_the_sparql_help(client)
     assert 'href="/references"' not in html and 'href="/contact_info"' not in html
     assert html.index('href="/content/ontology_hints"') < html.index('href="/content/about_advanced_search"')
     assert re.search(r'<a href="/content/about_project">\s*About the Project\s*</a>', html)
-    assert re.search(r'<a href="/content/about_advanced_search">\s*About Advanced Search\s*</a>', html)
+    assert re.search(r'<a href="/content/about_advanced_search">\s*Advanced Search\s*</a>', html)
 
 
 def test_plain_search_menu_is_a_node_with_the_three_search_modes(client):

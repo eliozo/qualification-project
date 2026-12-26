@@ -5,12 +5,12 @@ import os
 import re
 import markdown
 from eliozo.webmd_utils import proc_markdown
-from eliozo.content_docs import (ABOUT_PROJECT_DOC, CONTENT_ROOT, DOC_NAME_RE, ONTOLOGY_DOC,
-                                 ONTOLOGY_SUBPAGES,
+from eliozo.content_docs import (ABOUT_ADVANCED_SEARCH_DOC, ABOUT_PROJECT_DOC, CONTENT_ROOT,
+                                 DOC_NAME_RE, ONTOLOGY_DOC, ONTOLOGY_SUBPAGES,
                                  content_doc_title, find_content_file)
 
-# Documents shown under the nested menu "Info > Advanced Search" (msgid in navigation.py).
-ADVANCED_SEARCH_DOCS = (ONTOLOGY_DOC, *ONTOLOGY_SUBPAGES)
+# Documents shown under the nested menu "Info > Ontology" (msgid in navigation.py).
+ONTOLOGY_MENU_DOCS = (ONTOLOGY_DOC, *ONTOLOGY_SUBPAGES)
 
 references_bp = Blueprint('references_bp', __name__)
 
@@ -21,6 +21,7 @@ CONTENT_DOC_TITLES = {
     'search_by_keyword': 'Exact Search',
     'search_by_regex': 'Regex Search',
     'search_by_meaning': 'Semantic Search',
+    ABOUT_ADVANCED_SEARCH_DOC: 'Advanced Search',
 }
 
 # Help documents of the plain search modes, under "Info > Plain Search".
@@ -87,8 +88,8 @@ def getContentPage(docname):
     navlinks = [{'title': INFO_MENU_TITLE}]
     if docname in PLAIN_SEARCH_DOCS:
         navlinks.append({'title': 'Plain Search'})
-    elif docname in ADVANCED_SEARCH_DOCS:
-        navlinks.append({'title': 'Advanced Search'})
+    elif docname in ONTOLOGY_MENU_DOCS:
+        navlinks.append({'title': 'Ontology'})
     if docname == ONTOLOGY_DOC:
         navlinks.append({'url': 'references_bp.getOntology', 'title': title})
     else:

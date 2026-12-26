@@ -105,10 +105,10 @@ def test_pages_render_and_links_resolve(client, lang):
 
 
 @pytest.mark.parametrize('path', ['/ontology', '/content/ontology_topics'])
-def test_breadcrumb_goes_through_advanced_search(client, path):
+def test_breadcrumb_goes_through_ontology(client, path):
     _set_lang(client, 'en')
     html = client.get(path).get_data(as_text=True)
-    assert re.search(r'Info\s*&gt;\s*Advanced Search\s*&gt;', html)
+    assert re.search(r'Info\s*&gt;\s*Ontology\s*&gt;', html)
 
 
 @pytest.mark.parametrize('path', ['/content/about_project', '/content/about_advanced_search'])

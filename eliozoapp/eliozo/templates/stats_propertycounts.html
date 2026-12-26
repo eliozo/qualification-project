@@ -11,7 +11,7 @@
 <div class="col-sm-8 text-left">
 
 <p>{% trans %}Metadata properties (problem classification types) and the number of problems using them.{% endtrans %}<br/>
-{% trans %}The metadata properties are described{% endtrans %} <a href="#">{% trans %}in the ontology{% endtrans %}</a>.</p>
+{% trans %}The metadata properties are described{% endtrans %} <a href="{{ url_for('references_bp.getOntology') }}">{% trans %}in the ontology{% endtrans %}</a>.</p>
 
 {% for property in properties %}
 <h3 id="{{ property.name }}"><tt>{{ property.name }}</tt></h3>
