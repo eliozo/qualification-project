@@ -300,6 +300,10 @@
             $(this).attr('aria-expanded', expanded ? 'false' : 'true');
             $('#' + $(this).attr('aria-controls')).prop('hidden', expanded);
         });
+        // Keep the URL fragment (e.g. #S2, a solution) when the UI language is switched
+        $(document).on('click', 'a[href*="/setlang?"]', function () {
+            this.hash = window.location.hash;
+        });
     </script>
 </body>
 

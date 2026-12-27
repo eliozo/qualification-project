@@ -34,7 +34,7 @@ with these prefix definitions:
 | `eliozo:subdomain` | genre | `eliozo:DOM_GridCut` |
 | `eliozo:topic` | topic | `eliozo:Divisibility` |
 | `eliozo:method` | method | `eliozo:MTH_InvariantMethod` |
-| `eliozo:concepts` | concept | `eliozo:TRM-divisibility` |
+| `eliozo:statementConcept` | concept in the statement | `eliozo:TRM_DivisibilityRelation` |
 | `eliozo:questionType` | question type | `"QTY_FindAll"` |
 | `eliozo:problemSolution` | a solution node | |
 | `eliozo:hasVideo` | a video node | |
@@ -46,7 +46,9 @@ Not every problem has every property: many problems still have no topic, method 
 concepts.
 
 **Solutions** (`eliozo:Solution`) have `eliozo:solutionText` (Markdown, with a
-language tag), `eliozo:solutionTextHtml` and `eliozo:solutionNum`. **Videos**
+language tag), `eliozo:solutionTextHtml`, `eliozo:solutionNum` and
+`eliozo:solutionConcept`, the [concepts](/content/ontology_concepts) that the solution
+uses, e.g. `eliozo:TRM_Invariant`. **Videos**
 (`eliozo:Video`) have `eliozo:videoTitle`, `eliozo:videoYoutube` and
 `eliozo:videoBookmarks`, a list of `eliozo:VideoBookmark` nodes with
 `eliozo:videoBookmarkTstamp` (seconds) and `eliozo:videoBookmarkText`.
@@ -58,7 +60,6 @@ have not been reviewed. Their values are plain text, not classifier nodes:
 
 | Property | Example values |
 |---|---|
-| `eliozo:_hasSolutionConcept` | `"DivisibilityRelation"`, `"Invariant"`, `"LatticeGrid"` |
 | `eliozo:_hasReasoningMethod` | `"ConstructiveExampleForExistence"`, `"CaseAnalysis"` |
 | `eliozo:_hasReasoningMistake` | `"FromSpecialToGeneral"` |
 | `eliozo:_readingDifficulty` | `"low"`, `"medium"`, `"high"` |
@@ -106,7 +107,7 @@ above the query field; more examples are in the items "Examples", "Problem types
 * [Concepts](/content/ontology_concepts):
   [divisibility and primes](/advanced_search?queryLabel=onto-concept-divisibility-primes),
   [problems by concept](/advanced_search?queryLabel=onto-concept-by-term),
-  [the suggested concept "Invariant"](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+  [invariant in a solution](/advanced_search?queryLabel=onto-concept-suggested-invariant).
 * [Olympiads](/content/ontology_olympiads):
   [AMO grade 5 since 2020](/advanced_search?queryLabel=onto-olympiad-amo-grade-5),
   [geometry in national olympiads](/advanced_search?queryLabel=onto-olympiad-national-geometry).

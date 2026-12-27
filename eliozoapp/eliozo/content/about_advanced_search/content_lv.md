@@ -32,7 +32,7 @@ ir šaurāks nekā temats "algebra"). Ar šīm prefiksu definīcijām sākas tip
 | `eliozo:subdomain` | žanrs | `eliozo:DOM_GridCut` |
 | `eliozo:topic` | temats | `eliozo:Divisibility` |
 | `eliozo:method` | metode | `eliozo:MTH_InvariantMethod` |
-| `eliozo:concepts` | jēdziens | `eliozo:TRM-divisibility` |
+| `eliozo:statementConcept` | jēdziens formulējumā | `eliozo:TRM_DivisibilityRelation` |
 | `eliozo:questionType` | jautājuma tips | `"QTY_FindAll"` |
 | `eliozo:problemSolution` | atrisinājuma virsotne | |
 | `eliozo:hasVideo` | video virsotne | |
@@ -44,7 +44,9 @@ Ne katram uzdevumam ir visas īpašības: daudziem uzdevumiem vēl nav temata, m
 vai jēdzienu.
 
 **Atrisinājumiem** (`eliozo:Solution`) ir `eliozo:solutionText` (Markdown ar valodas
-birku), `eliozo:solutionTextHtml` un `eliozo:solutionNum`. **Video**
+birku), `eliozo:solutionTextHtml`, `eliozo:solutionNum` un `eliozo:solutionConcept` —
+atrisinājumā izmantotie [jēdzieni](/content/ontology_concepts), piem.,
+`eliozo:TRM_Invariant`. **Video**
 (`eliozo:Video`) ir `eliozo:videoTitle`, `eliozo:videoYoutube` un
 `eliozo:videoBookmarks` — `eliozo:VideoBookmark` virsotņu saraksts ar
 `eliozo:videoBookmarkTstamp` (sekundes) un `eliozo:videoBookmarkText`.
@@ -56,7 +58,6 @@ pārbaudītas. To vērtības ir vienkāršs teksts, nevis klasifikatoru virsotne
 
 | Īpašība | Vērtību piemēri |
 |---|---|
-| `eliozo:_hasSolutionConcept` | `"DivisibilityRelation"`, `"Invariant"`, `"LatticeGrid"` |
 | `eliozo:_hasReasoningMethod` | `"ConstructiveExampleForExistence"`, `"CaseAnalysis"` |
 | `eliozo:_hasReasoningMistake` | `"FromSpecialToGeneral"` |
 | `eliozo:_readingDifficulty` | `"low"`, `"medium"`, `"high"` |
@@ -104,7 +105,7 @@ pašas izvēlnes punktos "Piemēri", "Uzdevumu tipi" un "Teorijas temati".
 * [Jēdzieni](/content/ontology_concepts):
   [dalāmība un pirmskaitļi](/advanced_search?queryLabel=onto-concept-divisibility-primes),
   [uzdevumi pēc jēdziena](/advanced_search?queryLabel=onto-concept-by-term),
-  [ieteiktais jēdziens "Invariant"](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+  [invariants risinājumā](/advanced_search?queryLabel=onto-concept-suggested-invariant).
 * [Olimpiādes](/content/ontology_olympiads):
   [AMO 5. klase kopš 2020. gada](/advanced_search?queryLabel=onto-olympiad-amo-grade-5),
   [valsts olimpiāžu ģeometrija](/advanced_search?queryLabel=onto-olympiad-national-geometry).

@@ -256,29 +256,6 @@
     <p class="search-pages">{{ page_bar(page_links) }}</p>
     {% endif %}
 
-    <style>
-        /* Where the match is, when the shown text does not contain it. */
-        a.match-note {
-            display: inline-block;
-            margin-left: 8px;
-            padding: 1px 7px;
-            border: 1px solid #f0d58c;
-            border-radius: 10px;
-            background-color: #fff3cd;
-            color: #7a5b00;
-            font-size: 55%;
-            font-weight: normal;
-            vertical-align: middle;
-        }
-
-        a.match-note:hover,
-        a.match-note:focus {
-            background-color: #ffe8a1;
-            color: #5c4400;
-            text-decoration: none;
-        }
-    </style>
-
     {% for problem in problems %}
     <h3 class="problem">{{ problem.problemid }}
         {% if problem.matchLang %}

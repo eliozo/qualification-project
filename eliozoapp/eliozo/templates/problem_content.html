@@ -12,6 +12,12 @@
             <a class="btn btn-xs {{ 'btn-primary' if lang == problem.current_lang else 'btn-default' }} problem-lang-btn"
                 href="#" data-lang="{{ lang }}" onclick="showLanguage('{{ lang }}'); return false;">{{ lang }}</a>
             {% endfor %}
+            {# The URL fragment #S2 makes the note of solution 2 visible (see main.css) #}
+            {% for num in solution_nums %}
+            <a class="match-note solution-note" id="S{{ num }}"
+                href="{{ url_for('problems.getProblemSolution', problemid=problemid, _anchor='S' ~ num) }}">{% trans
+                num=num %}Found in solution {{ num }}{% endtrans %}</a>
+            {% endfor %}
             <div class="info-icon" onclick="showPopup()">i</div>
             <div class="popup-overlay" onclick="closePopup()"></div>
             <div class="popup-dialog" id="popup-dialog"></div>

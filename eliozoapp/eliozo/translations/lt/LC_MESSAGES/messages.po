@@ -279,6 +279,18 @@ msgid "Concepts"
 msgstr "Sąvokos"
 
 #: eliozo/templates/concepts_content.html
+msgid "By Group"
+msgstr "Pagal grupes"
+
+#: eliozo/templates/concepts_content.html
+msgid "Alphabetically"
+msgstr "Pagal abėcėlę"
+
+#: eliozo/templates/concepts_content.html
+msgid "Terms in solutions too"
+msgstr "Terminai ir sprendimuose"
+
+#: eliozo/templates/concepts_content.html
 msgid "Problems"
 msgstr "Uždaviniai"
 
@@ -532,6 +544,11 @@ msgid "Found in a solution (%(code)s)"
 msgstr "Rasta sprendime (%(code)s)"
 
 #: templates/problem_content.html:98
+#, python-format
+msgid "Found in solution %(num)s"
+msgstr "Rasta %(num)s-ame sprendime"
+
+#: templates/problem_content.html
 msgid "No solution"
 msgstr "Nėra sprendimo"
 

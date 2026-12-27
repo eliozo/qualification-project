@@ -8,6 +8,7 @@ from eliozo_dao.indexes_repository import (
     getSPARQLmethods,
     getSPARQLdomains,
     getSPARQLconcepts,
+    getSPARQLconceptSolutions,
     getTopicDetails,
     getAllTopicChildren,
     getTopicProblemsSPARQL,
@@ -220,10 +221,44 @@ def getGenres():
     return render_template('genres_content.html', **template_context)    
 
 
+# Letters in dictionary order; those missing from a language's own alphabet
+# (such as Latvian Q, W, X, Y) stand where they do in the Latin alphabet.
+ALPHABETS = {
+    'en': 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    'lv': 'AĀBCČDEĒFGĢHIĪJKĶLĻMNŅOPQRSŠTUŪVWXYZŽ',
+    'lt': 'AĄBCČDEĘĖFGHIĮYJKLMNOPQRSŠTUŲŪVWXZŽ',
+}
+
+
+def alphabetKey(title, lang):
+    """Sorting key by the alphabet of ``lang``; spaces and other signs precede letters."""
+    alphabet = ALPHABETS.get(lang, ALPHABETS['en'])
+    return [alphabet.find(char) for char in title.upper()]
+
+
+def firstLetter(title):
+    return next((char for char in title.upper() if char.isalpha()), '#')
+
+
 @indexes_bp.route('/concepts', methods=['GET','POST'])
 def getConcepts():
+    """All concepts as an accordion: by group (default) or, with ?order=alphabet, by first letter.
+
+    With ?solutions=1 the solutions that use a concept are listed after the problems
+    that have it in the statement.
+    """
     lang = session.get('lang', 'lv')
     concepts_problems = json.loads(getSPARQLconcepts())
+
+    # concept -> solutions that use it (only on request)
+    show_solutions = request.args.get('solutions') == '1'
+    concept_solutions = {}
+    if show_solutions:
+        for item in json.loads(getSPARQLconceptSolutions())['results']['bindings']:
+            concept_solutions.setdefault(item['concept']['value'], []).append({
+                'problemid': item['problemID']['value'],
+                'num': item['solutionNum']['value']
+            })
 
     def text(item, name):
         # Plain text with LaTeX formulas; "<" in a formula must not become a tag
@@ -243,20 +278,45 @@ def getConcepts():
             current_problems = []
             concept_list.append({
                 'isGroup': item['L2']['value'] == '0',
+                # Plain title without markup, for the alphabetical order
+                'plainTerm': item.get('term' + lang.upper(), item['termEN'])['value'],
                 'conceptID': item['conceptID']['value'],
                 'term': term,
                 # English term in parentheses; empty if it would repeat the title
                 'termEN': term_en if term != term_en else '',
                 'description': text(item, 'desc' + lang.upper()),
-                'problems': current_problems
+                'problems': current_problems,
+                'solutions': concept_solutions.get(concept, [])
             })
 
         # Groups and unused concepts have no problems
         if 'problemID' in item:
             current_problems.append(item['problemID']['value'])
 
+    # Sections of the accordion; their ids are also the URL fragments that open them
+    sections = []
+    order = 'alphabet' if request.args.get('order') == 'alphabet' else 'group'
+    if order == 'alphabet':
+        # Groups are only headings, so they are not listed among the concepts
+        for concept in sorted((c for c in concept_list if not c['isGroup']),
+                              key=lambda c: alphabetKey(c['plainTerm'], lang)):
+            letter = firstLetter(concept['plainTerm'])
+            if not sections or sections[-1]['id'] != letter:
+                sections.append({'id': letter, 'term': letter, 'concepts': []})
+            sections[-1]['concepts'].append(concept)
+    else:
+        # A group is followed by its concepts (the query sorts by L1, L2)
+        for concept in concept_list:
+            if concept['isGroup']:
+                sections.append({'id': concept['conceptID'], 'term': concept['term'], 'termEN': concept['termEN'],
+                                 'description': concept['description'], 'concepts': []})
+            elif sections:
+                sections[-1]['concepts'].append(concept)
+
     template_context = {
-        'all_concepts': concept_list,
+        'sections': sections,
+        'order': order,
+        'show_solutions': show_solutions,
         'active': 'order_by',
         'navlinks': [
             {

@@ -1,31 +1,92 @@
 {% extends 'global.html' %}
 
+{% macro concept_title(item) %}{{ item.term | safe }}{% if item.termEN %} ({{ item.termEN | safe }}){% endif %}{% endmacro %}
+
+{% macro concept_table(concepts) %}
+<table class="tasks concepts">
+    <colgroup>
+        <col style="width: 50%">
+        <col style="width: 50%">
+    </colgroup>
+    <tbody>
+        <tr>
+            <th>{% trans %}Concept{% endtrans %}</th>
+            <th>{% trans %}Problems{% endtrans %}</th>
+        </tr>
+        {% for concept in concepts %}
+        <tr class="{{ loop.cycle('odd', 'even') }}">
+            <td>{{ concept_title(concept) }}
+                {% if concept.description %}<br /><small>{{ concept.description | safe }}</small>{% endif %}
+            </td>
+            <td>{% for problem in concept.problems %}<a
+                    href="{{ url_for('problems.getProblem', problemid=problem) }}">{{ problem }}</a>{% if not loop.last or concept.solutions %}, {% endif %}{% endfor %}
+                {# Solutions that use the concept; the problem page then offers to open that solution #}
+                {% if concept.solutions %}<small>{% for soln in concept.solutions %}<a
+                    href="{{ url_for('problems.getProblem', problemid=soln.problemid, _anchor='S' ~ soln.num) }}">{{ soln.problemid }}#S{{ soln.num }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</small>{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endmacro %}
+
 {% block content %}
 <div class="col-sm-8 text-left">
-    <div class="container">
-        {{jsonfile}}
-    </div>
+    {# Parameters with default values are left out of the URLs #}
+    {% set order_arg = 'alphabet' if order == 'alphabet' else none %}
+    {% set solutions_arg = 1 if show_solutions else none %}
+    <p class="concept-order">
+        <a class="btn btn-xs {{ 'btn-primary' if order == 'group' else 'btn-default' }}"
+            href="{{ url_for('indexes.getConcepts', solutions=solutions_arg) }}">{% trans %}By Group{% endtrans %}</a>
+        <a class="btn btn-xs {{ 'btn-primary' if order == 'alphabet' else 'btn-default' }}"
+            href="{{ url_for('indexes.getConcepts', order='alphabet', solutions=solutions_arg) }}">{% trans %}Alphabetically{% endtrans %}</a>
+        {# Reloads the page with or without the solutions; the open section stays open #}
+        <label class="concept-solutions"><input type="checkbox" autocomplete="off" {{ 'checked' if show_solutions else '' }}
+            data-url="{{ url_for('indexes.getConcepts', order=order_arg, solutions=none if show_solutions else 1) }}"
+            onchange="window.location.href = this.dataset.url + window.location.hash;">
+            {% trans %}Terms in solutions too{% endtrans %}</label>
+    </p>
 
-    <table class="tasks">
-        <colgroup>
-            <col style="width: 50%">
-            <col style="width: 50%">
-        </colgroup>
-        <tbody>
-            <tr>
-                <th>{% trans %}Concept{% endtrans %}</th>
-                <th>{% trans %}Problems{% endtrans %}</th>
-            </tr>
-            {% for concept in all_concepts %}
-            <tr class="{{ loop.cycle('odd', 'even') }}">
-                <td>{% if concept.isGroup %}<b>{% endif %}{{ concept.term | safe }}{% if concept.termEN %} ({{ concept.termEN | safe }}){% endif %}{% if concept.isGroup %}</b>{% endif %}
-                    {% if concept.description %}<br /><small>{{ concept.description | safe }}</small>{% endif %}
-                </td>
-                <td>{% for problem in concept.problems %}<a
-                        href="{{ url_for('problems.getProblem', problemid=problem) }}">{{ problem }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    {# Accordion: all sections are closed initially, at most one is open at a time #}
+    <div class="panel-group" id="concepts-accordion">
+        {% for section in sections %}
+        <div class="panel panel-default" id="{{ section.id }}">
+            <div class="panel-heading concept-heading" data-toggle="collapse" data-parent="#concepts-accordion"
+                data-target="#section-{{ loop.index }}">
+                <h3 class="problem">{{ concept_title(section) }}</h3>
+                {% if section.description %}<small>{{ section.description | safe }}</small>{% endif %}
+            </div>
+            <div id="section-{{ loop.index }}" class="panel-collapse collapse">
+                <div class="panel-body">
+                    {{ concept_table(section.concepts) }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <script>
+        // The open section is kept in the URL fragment (#TRM_Graphs, #K), so that it is
+        // still open after returning from a problem and its address can be copied.
+        function openSectionFromUrl() {
+            const section = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+            if (!section || !section.matches('#concepts-accordion > .panel')) return;
+            document.querySelectorAll('#concepts-accordion .panel-collapse').forEach(panel => {
+                panel.classList.toggle('in', panel.parentNode === section);
+                panel.style.height = '';    // left over by the Bootstrap animation
+            });
+        }
+        openSectionFromUrl();
+        window.addEventListener('hashchange', openSectionFromUrl);
+
+        $('#concepts-accordion').on('shown.bs.collapse', function (event) {
+            const section = event.target.parentNode;
+            history.replaceState(null, '', '#' + encodeURIComponent(section.id));
+            // Closing a long section above may have moved this one out of sight
+            if (section.getBoundingClientRect().top < 0) section.scrollIntoView();
+        }).on('hidden.bs.collapse', function () {
+            if (!this.querySelector('.panel-collapse.in, .panel-collapse.collapsing')) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        });
+    </script>
 </div>
 {% endblock %}

@@ -56,6 +56,23 @@ table.proofs tr td {
   border-right: 1px solid #cccccc;
 }
 
+/* Long lists of problems: keep the concept's title at the top of its row */
+table.concepts tr td {
+  vertical-align: top;
+}
+
+label.concept-solutions {
+  margin: 0 0 0 12px;
+  font-size: 12px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+label.concept-solutions input {
+  margin: 0;
+  vertical-align: middle;
+}
+
 table.tasks tr th,
 table.proofs tr th {
   border-top: 1px solid #cccccc;
@@ -158,12 +175,45 @@ h3.solution {
   color: #1565C0;
 }
 
-/* Solutions accordion on the problem_solution page */
-div.solution-heading {
+/* Yellow notes next to a problem ID: where the match is, when the shown text does not contain it. */
+a.match-note {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px solid #f0d58c;
+  border-radius: 10px;
+  background-color: #fff3cd;
+  color: #7a5b00;
+  font-size: 55%;
+  font-weight: normal;
+  vertical-align: middle;
+}
+
+a.match-note:hover,
+a.match-note:focus {
+  background-color: #ffe8a1;
+  color: #5c4400;
+  text-decoration: none;
+}
+
+/* "Found in solution 2" on the problem page: shown only for the solution named in
+   the URL, e.g. /problem?problemid=LV.VOL.2025.12.2#S2 */
+a.match-note.solution-note {
+  display: none;
+}
+
+a.match-note.solution-note:target {
+  display: inline-block;
+}
+
+/* Solutions accordion on the problem_solution page, concepts accordion */
+div.solution-heading,
+div.concept-heading {
   cursor: pointer;
 }
 
-div.solution-heading h3.solution {
+div.solution-heading h3.solution,
+div.concept-heading h3.problem {
   margin: 0;
 }
 

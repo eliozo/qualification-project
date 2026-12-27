@@ -279,6 +279,18 @@ msgid "Concepts"
 msgstr "Jēdzieni"
 
 #: eliozo/templates/concepts_content.html
+msgid "By Group"
+msgstr "Grupās"
+
+#: eliozo/templates/concepts_content.html
+msgid "Alphabetically"
+msgstr "Pēc alfabēta"
+
+#: eliozo/templates/concepts_content.html
+msgid "Terms in solutions too"
+msgstr "Termini arī atrisinājumos"
+
+#: eliozo/templates/concepts_content.html
 msgid "Problems"
 msgstr "Uzdevumi"
 
@@ -532,6 +544,11 @@ msgid "Found in a solution (%(code)s)"
 msgstr "Atrasts atrisinājumā (%(code)s)"
 
 #: templates/problem_content.html:98
+#, python-format
+msgid "Found in solution %(num)s"
+msgstr "Atrasts %(num)s. atrisinājumā"
+
+#: templates/problem_content.html
 msgid "No solution"
 msgstr "Nav atrisinājuma"
 

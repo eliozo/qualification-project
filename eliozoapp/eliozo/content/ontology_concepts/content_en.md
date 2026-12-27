@@ -12,7 +12,7 @@ There is **one list of concepts** used both for problem statements and solutions
 | Problem property | `eliozo:statementConcept`, value is a concept node, e.g. `eliozo:TRM_PrimeNumbers` |
 | Solution property | `eliozo:solutionConcept`, value is a concept node from the same list |
 | Size | 256 concepts in 30 groups |
-| Browse | [Order > by Concept](/concepts): all concepts and the problems that have them in the statement |
+| Browse | [Order > by Concept](/concepts): all concepts and the problems that have them in the statement; tick "Terms in solutions too" to see (in smaller print) also the solutions that use them |
 
 ## Concepts of problems and solutions
 

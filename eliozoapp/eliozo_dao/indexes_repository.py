@@ -51,6 +51,19 @@ SELECT ?concept ?conceptID ?termEN ?termLV ?termLT ?descEN ?descLV ?descLT ?prob
     return sparql_query(queryTemplate)
 
 
+def getSPARQLconceptSolutions():
+    """Solutions that use a concept, as the problem ID and the number of the solution."""
+    return sparql_query("""
+PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
+SELECT DISTINCT ?concept ?problemID ?solutionNum WHERE {
+  ?problem eliozo:problemID ?problemID ;
+           eliozo:problemSolution ?solution .
+  ?solution eliozo:solutionConcept ?concept ;
+            eliozo:solutionNum ?solutionNum .
+} ORDER BY ?problemID ?solutionNum
+""")
+
+
 def getSPARQLmethods():
     queryTemplate = """
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>

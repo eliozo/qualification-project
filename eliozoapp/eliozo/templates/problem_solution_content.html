@@ -84,15 +84,15 @@
 
     {% if solutions|length == 1 %}
     {% set soln = solutions[0] %}
-    <div class="solution-container">
+    <div class="solution-container" id="S{{ soln.num }}">
       {{ solution_title(soln) }}
       {{ solution_texts(soln) }}
     </div>
     {% elif solutions %}
-    {# Accordion: one solution open at a time (the first one initially) #}
+    {# Accordion: one solution open at a time (initially the one in the URL fragment, e.g. #S2, or the first) #}
     <div class="panel-group solutions-accordion" id="solutions-accordion">
       {% for soln in solutions %}
-      <div class="panel panel-default solution-container">
+      <div class="panel panel-default solution-container" id="S{{ soln.num }}">
         <div class="panel-heading solution-heading" data-toggle="collapse" data-parent="#solutions-accordion"
           data-target="#solution-{{ soln.num }}">
           {{ solution_title(soln) }}
@@ -105,6 +105,25 @@
       </div>
       {% endfor %}
     </div>
+    <script>
+      // Open the solution named in the URL fragment (#S2); the browser scrolls to it.
+      function openSolutionFromUrl() {
+        const match = /^#S(\d+)$/.exec(window.location.hash);
+        const selected = match && document.getElementById('solution-' + match[1]);
+        if (!selected) return;
+        document.querySelectorAll('#solutions-accordion .panel-collapse').forEach(panel => {
+          panel.classList.toggle('in', panel === selected);
+          panel.style.height = '';    // left over by the Bootstrap animation
+        });
+      }
+      openSolutionFromUrl();
+      window.addEventListener('hashchange', openSolutionFromUrl);
+
+      // Keep the address in step with the open solution, so that it can be copied.
+      $('#solutions-accordion').on('shown.bs.collapse', function (event) {
+        history.replaceState(null, '', '#' + event.target.id.replace('solution-', 'S'));
+      });
+    </script>
     {% endif %}
 
   </div>

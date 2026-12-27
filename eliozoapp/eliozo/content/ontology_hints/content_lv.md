@@ -11,5 +11,6 @@ varētu grupēt uzdevumus, kuros lietojamas līdzīgas heiristikas (piemēram, "
 Ieteikumi mēdz atbilst risināšanas fāzei (*Saprašana → Izpēte → Pārformulēšana → Risināšana → Atskats*)
 
 **Statuss: plānots.** Vairumam uzdevumu ieteikumu vēl nav; 
-vaicājumos tās nevar izmantot. Tuvākais aizstājējs ir automātiski ieteiktās īpašības `eliozo:_hasReasoningMethod`
-un `eliozo:_hasSolutionConcept` (sk. [pārskatu](/ontology)).
+vaicājumos tās nevar izmantot. Tuvākais aizstājējs ir atrisinājumu [jēdzieni](/content/ontology_concepts)
+(`eliozo:solutionConcept`) un automātiski ieteiktā īpašība `eliozo:_hasReasoningMethod`
+(sk. [paplašināto meklēšanu](/content/about_advanced_search)).

@@ -278,6 +278,18 @@ msgid "Concepts"
 msgstr "Concepts"
 
 #: eliozo/templates/concepts_content.html
+msgid "By Group"
+msgstr "By Group"
+
+#: eliozo/templates/concepts_content.html
+msgid "Alphabetically"
+msgstr "Alphabetically"
+
+#: eliozo/templates/concepts_content.html
+msgid "Terms in solutions too"
+msgstr "Terms in solutions too"
+
+#: eliozo/templates/concepts_content.html
 msgid "Problems"
 msgstr "Problems"
 
@@ -529,6 +541,11 @@ msgid "Found in a solution (%(code)s)"
 msgstr "Found in a solution (%(code)s)"
 
 #: templates/problem_content.html:98
+#, python-format
+msgid "Found in solution %(num)s"
+msgstr "Found in solution %(num)s"
+
+#: templates/problem_content.html
 msgid "No solution"
 msgstr "No solution"
 

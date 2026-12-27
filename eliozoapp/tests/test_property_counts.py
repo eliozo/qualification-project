@@ -13,6 +13,8 @@ eliozo:DOM_Divisibility a eliozo:Domain ; skos:broader eliozo:NT .
 eliozo:QTY_Prove a eliozo:Question .
 eliozo:T1 a eliozo:Topic . eliozo:T2 a eliozo:Topic . eliozo:T3 a eliozo:Topic .
 eliozo:T4 a eliozo:Topic . eliozo:T5 a eliozo:Topic .
+eliozo:TRM_Group a eliozo:Concept ; eliozo:assignable false .
+eliozo:TRM_A a eliozo:Concept . eliozo:TRM_B a eliozo:Concept .
 
 eliozo:P1 a eliozo:Problem ; eliozo:country "LV" ; eliozo:olympiadCode "AMO" ;
     eliozo:olympiadType "RegionalOrOpen" ; eliozo:domain "Alg", "NT" ;
@@ -23,7 +25,7 @@ eliozo:P2 a eliozo:Problem ; eliozo:country "LV" ; eliozo:olympiadCode "TST" ;
     eliozo:topic eliozo:T1, eliozo:Unknown .
 eliozo:P3 a eliozo:Problem ; eliozo:country "WW" ; eliozo:olympiadCode "IMOSHL" ;
     eliozo:olympiadType "International" ; eliozo:topic eliozo:T1 .
-eliozo:P4 a eliozo:Problem ; eliozo:olympiadType "Book" ; eliozo:domain "NT" .
+eliozo:P4 a eliozo:Problem ; eliozo:statementConcept eliozo:TRM_A ; eliozo:olympiadType "Book" ; eliozo:domain "NT" .
 eliozo:P5 a eliozo:Problem ; eliozo:country "LT" ; eliozo:olympiadCode "VILNIUS" ;
     eliozo:olympiadType "Contest" .
 eliozo:P6 a eliozo:Problem .
@@ -62,4 +64,5 @@ def test_taxonomy_values(stats):
     assert _values(stats('questionType')) == (1, 1, 1)      # stored as literals
     assert _values(stats('domain')) == (2, 2, 0)            # top level only
     assert _values(stats('subdomain')) == (1, 0, 0)
+    assert _values(stats('statementConcept')) == (2, 1, 0)  # without the groups
     assert _values(stats('suggestedGrade')) == (12, 1, 0)

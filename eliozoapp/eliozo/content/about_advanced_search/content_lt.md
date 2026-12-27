@@ -32,7 +32,7 @@ yra siauresnė už temą „algebra“). Tipinė užklausa prasideda šiais prie
 | `eliozo:subdomain` | žanras | `eliozo:DOM_GridCut` |
 | `eliozo:topic` | tema | `eliozo:Divisibility` |
 | `eliozo:method` | metodas | `eliozo:MTH_InvariantMethod` |
-| `eliozo:concepts` | sąvoka | `eliozo:TRM-divisibility` |
+| `eliozo:statementConcept` | sąvoka sąlygoje | `eliozo:TRM_DivisibilityRelation` |
 | `eliozo:questionType` | klausimo tipas | `"QTY_FindAll"` |
 | `eliozo:problemSolution` | sprendimo viršūnė | |
 | `eliozo:hasVideo` | vaizdo įrašo viršūnė | |
@@ -44,7 +44,9 @@ Ne kiekvienas uždavinys turi visas savybes: daugelis uždavinių dar neturi tem
 ar sąvokų.
 
 **Sprendimai** (`eliozo:Solution`) turi `eliozo:solutionText` (Markdown su kalbos žyma),
-`eliozo:solutionTextHtml` ir `eliozo:solutionNum`. **Vaizdo įrašai** (`eliozo:Video`)
+`eliozo:solutionTextHtml`, `eliozo:solutionNum` ir `eliozo:solutionConcept` — sprendime
+naudojamas [sąvokas](/content/ontology_concepts), pvz., `eliozo:TRM_Invariant`.
+**Vaizdo įrašai** (`eliozo:Video`)
 turi `eliozo:videoTitle`, `eliozo:videoYoutube` ir `eliozo:videoBookmarks` —
 `eliozo:VideoBookmark` viršūnių sąrašą su `eliozo:videoBookmarkTstamp` (sekundės) ir
 `eliozo:videoBookmarkText`.
@@ -56,7 +58,6 @@ nepatikrintos. Jų reikšmės yra paprastas tekstas, o ne klasifikatorių virš�
 
 | Savybė | Reikšmių pavyzdžiai |
 |---|---|
-| `eliozo:_hasSolutionConcept` | `"DivisibilityRelation"`, `"Invariant"`, `"LatticeGrid"` |
 | `eliozo:_hasReasoningMethod` | `"ConstructiveExampleForExistence"`, `"CaseAnalysis"` |
 | `eliozo:_hasReasoningMistake` | `"FromSpecialToGeneral"` |
 | `eliozo:_readingDifficulty` | `"low"`, `"medium"`, `"high"` |
@@ -104,7 +105,7 @@ meniu punktuose „Pavyzdžiai“, „Uždavinių tipai“ ir „Teorijos temos�
 * [Sąvokos](/content/ontology_concepts):
   [dalumas ir pirminiai skaičiai](/advanced_search?queryLabel=onto-concept-divisibility-primes),
   [uždaviniai pagal sąvoką](/advanced_search?queryLabel=onto-concept-by-term),
-  [pasiūlyta sąvoka „Invariant“](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+  [invariantas sprendime](/advanced_search?queryLabel=onto-concept-suggested-invariant).
 * [Olimpiados](/content/ontology_olympiads):
   [AMO 5 klasė nuo 2020 m.](/advanced_search?queryLabel=onto-olympiad-amo-grade-5),
   [valstybinių olimpiadų geometrija](/advanced_search?queryLabel=onto-olympiad-national-geometry).

@@ -191,12 +191,8 @@ def getProblem():
     problemid = request.args.get('problemid')
 
     solnData = json.loads(getSPARQLProblemSolutions(problemid, lang))
-    hasSolution = False
-    if 'results' in solnData and 'bindings' in solnData['results']:
-            for item in solnData['results']['bindings']:
-                if 'solutionTextHtml' in item:
-                    hasSolution = True
-                    break
+    solution_ids = {item['solutionID']['value'] if 'solutionID' in item else 'default'
+                    for item in solnData['results']['bindings'] if 'solutionTextHtml' in item}
 
     data = json.loads(getSPARQLProblem(problemid, lang))
 
@@ -333,7 +329,9 @@ def getProblem():
         'video_title': video_title,
         'bookmarks': bookmarks,
         'youtubeID': youtubeID,
-        'hasSolution': hasSolution,
+        'hasSolution': bool(solution_ids),
+        # Numbered 1, 2, ... as on the solution page
+        'solution_nums': range(1, len(solution_ids) + 1),
         'active': 'archive',
         'title': 'Uzdevums',
         'metaitems': metaitems

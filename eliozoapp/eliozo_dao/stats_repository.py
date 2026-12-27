@@ -54,7 +54,8 @@ _TAXONOMY_PATTERNS = {
     'subdomain': '?value a eliozo:Domain ; skos:broader ?parent .',
     'topic': '?value a eliozo:Topic .',
     'method': '?value a eliozo:Method .',
-    'concepts': '?value a eliozo:Concept .',
+    # Concept groups are only headings and are never assigned to problems
+    'statementConcept': '?value a eliozo:Concept . FILTER NOT EXISTS { ?value eliozo:assignable false }',
     'olympiad': '?value a eliozo:Olympiad .',
 }
 

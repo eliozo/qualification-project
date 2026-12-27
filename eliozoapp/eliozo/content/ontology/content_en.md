@@ -53,7 +53,7 @@ Every classifier has its own page in this section of the menu.
 | [Methods](/content/ontology_methods) | the reasoning pattern of a solution | `eliozo:method` | `eliozo:Method` nodes | [by Method](/methods) |
 | [Genres and domains](/content/ontology_genres) | one of the 4 domains; the (outward) setting of the problem | `eliozo:domain`, `eliozo:subdomain` | text; `eliozo:Domain` nodes | [by Genre](/genres) |
 | [Question types](/content/ontology_question_types) | the question type and the expected structure of the solution | `eliozo:questionType` | text | [Filters](/filter) |
-| [Concepts](/content/ontology_concepts) | concepts in the statement or in solutions | `eliozo:concepts` | `eliozo:Concept` nodes | [by Concept](/concepts) |
+| [Concepts](/content/ontology_concepts) | concepts in the statement or in solutions | `eliozo:statementConcept`; `eliozo:solutionConcept` for solutions | `eliozo:Concept` nodes | [by Concept](/concepts) |
 | [Olympiads](/content/ontology_olympiads) | the olympiad or another source | `eliozo:olympiad` | text | [Olympiads](/olympiads) |
 | [Models](/content/ontology_models) | the "load-bearing" mathematical structure of a solution | *planned* | | |
 | [Hint types](/content/ontology_hint_types) | the solving phase or the heuristic of a hint | *planned* | | |

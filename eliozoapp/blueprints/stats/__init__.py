@@ -57,7 +57,7 @@ CONTESTS = 'Contest'    # eliozo:olympiadType of non-olympiad contests
 BOOKS = 'Book'          # eliozo:olympiadType of textbook problems
 OTHER = 'Other'         # problems that fit no other row
 
-PROPERTIES = ['questionType', 'domain', 'subdomain', 'topic', 'method', 'concepts',
+PROPERTIES = ['questionType', 'domain', 'subdomain', 'topic', 'method', 'statementConcept',
               'olympiad', 'suggestedGrade']
 
 # suggestedGrade has no taxonomy in the RDF data; these are the school grades.

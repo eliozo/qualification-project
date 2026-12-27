@@ -13,5 +13,6 @@ apžvelgti) skirtinguose uždaviniuose.
 
 **Būsena: planuojama.** Užuominos dar nesaugomos kartu su uždaviniais ir užklausose jų
 dar negalima naudoti. Iki tol artimiausias pakaitalas ieškant uždavinių pagal jų
-sprendimo idėją yra automatiškai pasiūlytos savybės `eliozo:_hasReasoningMethod` ir
-`eliozo:_hasSolutionConcept` (žr. [apžvalgą](/ontology)).
+sprendimo idėją yra sprendimų [sąvokos](/content/ontology_concepts)
+(`eliozo:solutionConcept`) ir automatiškai pasiūlyta savybė `eliozo:_hasReasoningMethod`
+(žr. [išplėstinę paiešką](/content/about_advanced_search)).

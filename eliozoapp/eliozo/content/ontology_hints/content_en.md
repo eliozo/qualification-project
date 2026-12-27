@@ -12,7 +12,7 @@ and the phases of a ladder (understand, explore, reformulate, engage, review) ca
 compared across problems.
 
 **Status: planned.** Hints are not yet stored with the problems and cannot be used in
-queries yet. Until then, the machine-suggested properties
-`eliozo:_hasReasoningMethod` and `eliozo:_hasSolutionConcept` (see the
-[overview](/ontology)) are the closest substitute for finding problems by the idea of
-their solution.
+queries yet. Until then, the closest substitute for finding problems by the idea of
+their solution are the [concepts](/content/ontology_concepts) of solutions
+(`eliozo:solutionConcept`) and the machine-suggested property
+`eliozo:_hasReasoningMethod` (see [advanced search](/content/about_advanced_search)).

@@ -54,7 +54,7 @@ skyriuje.
 | [Metodai](/content/ontology_methods) | sprendimo samprotavimų šablonas | `eliozo:method` | `eliozo:Method` viršūnės | [pagal metodą](/methods) |
 | [Žanrai ir sritys](/content/ontology_genres) | viena iš 4 sričių; (išorinis) uždavinio kontekstas | `eliozo:domain`, `eliozo:subdomain` | tekstas; `eliozo:Domain` viršūnės | [pagal žanrą](/genres) |
 | [Klausimų tipai](/content/ontology_question_types) | klausimo tipas ir laukiama sprendimo struktūra | `eliozo:questionType` | tekstas | [Filtrai](/filter) |
-| [Sąvokos](/content/ontology_concepts) | sąvokos uždavinio sąlygoje ar sprendimuose | `eliozo:concepts` | `eliozo:Concept` viršūnės | [pagal sąvoką](/concepts) |
+| [Sąvokos](/content/ontology_concepts) | sąvokos uždavinio sąlygoje ar sprendimuose | `eliozo:statementConcept`; `eliozo:solutionConcept` sprendimams | `eliozo:Concept` viršūnės | [pagal sąvoką](/concepts) |
 | [Olimpiados](/content/ontology_olympiads) | olimpiada ar kitas šaltinis | `eliozo:olympiad` | tekstas | [Olimpiados](/olympiads) |
 | [Modeliai](/content/ontology_models) | „laikančioji“ matematinė sprendimo struktūra | *planuojama* | | |
 | [Užuominų tipai](/content/ontology_hint_types) | sprendimo fazė ar užuominos euristika | *planuojama* | | |
