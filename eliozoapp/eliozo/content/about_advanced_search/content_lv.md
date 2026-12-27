@@ -31,7 +31,7 @@ ir šaurāks nekā temats "algebra"). Ar šīm prefiksu definīcijām sākas tip
 | `eliozo:domain` | nozare (žanra augšējais līmenis) | `"Alg"`, `"Comb"`, `"Geom"`, `"NT"` |
 | `eliozo:subdomain` | žanrs | `eliozo:DOM_GridCut` |
 | `eliozo:topic` | temats | `eliozo:Divisibility` |
-| `eliozo:method` | metode | `eliozo:MTH_InvariantMethod` |
+| `eliozo:method` | visu tā atrisinājumu metodes | `eliozo:MTH_Invariant` |
 | `eliozo:statementConcept` | jēdziens formulējumā | `eliozo:TRM_DivisibilityRelation` |
 | `eliozo:questionType` | jautājuma tips | `"QTY_FindAll"` |
 | `eliozo:problemSolution` | atrisinājuma virsotne | |
@@ -46,7 +46,7 @@ vai jēdzienu.
 **Atrisinājumiem** (`eliozo:Solution`) ir `eliozo:solutionText` (Markdown ar valodas
 birku), `eliozo:solutionTextHtml`, `eliozo:solutionNum` un `eliozo:solutionConcept` —
 atrisinājumā izmantotie [jēdzieni](/content/ontology_concepts), piem.,
-`eliozo:TRM_Invariant`. **Video**
+`eliozo:TRM_EvenOddParity`, un `eliozo:method` — tā [metodes](/content/ontology_methods). **Video**
 (`eliozo:Video`) ir `eliozo:videoTitle`, `eliozo:videoYoutube` un
 `eliozo:videoBookmarks` — `eliozo:VideoBookmark` virsotņu saraksts ar
 `eliozo:videoBookmarkTstamp` (sekundes) un `eliozo:videoBookmarkText`.
@@ -105,7 +105,7 @@ pašas izvēlnes punktos "Piemēri", "Uzdevumu tipi" un "Teorijas temati".
 * [Jēdzieni](/content/ontology_concepts):
   [dalāmība un pirmskaitļi](/advanced_search?queryLabel=onto-concept-divisibility-primes),
   [uzdevumi pēc jēdziena](/advanced_search?queryLabel=onto-concept-by-term),
-  [invariants risinājumā](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+  [paritāte risinājumā](/advanced_search?queryLabel=onto-concept-parity-in-solution).
 * [Olimpiādes](/content/ontology_olympiads):
   [AMO 5. klase kopš 2020. gada](/advanced_search?queryLabel=onto-olympiad-amo-grade-5),
   [valsts olimpiāžu ģeometrija](/advanced_search?queryLabel=onto-olympiad-national-geometry).

@@ -1,7 +1,7 @@
 # Jēdzieni
 
 **Jēdziens** ir matemātisks jēdziens no uzdevuma formulējuma vai kāda konkrēta
-atrisinājuma, piemēram, `pirmskaitlis`, `kvadrātsakne`, `trijstūris`, `invariants`.
+atrisinājuma, piemēram, `pirmskaitlis`, `kvadrātsakne`, `trijstūris`, `paritāte`.
 Jēdzieni palīdz atrast uzdevumus pēc to vārdu krājuma un redzēt, kuri termini skolēnam
 jāzina. Skatīt arī [ontoloģijas pārskatu](/ontology).
 Uzdevumu formulējumiem un atrisinājumiem izmanto **vienu kopīgu jēdzienu sarakstu**.
@@ -11,7 +11,7 @@ Uzdevumu formulējumiem un atrisinājumiem izmanto **vienu kopīgu jēdzienu sar
 | Klase | `eliozo:Concept` |
 | Uzdevuma īpašība | `eliozo:statementConcept`, vērtība ir jēdziena virsotne, piem., `eliozo:TRM_PrimeNumbers` |
 | Atrisinājuma īpašība | `eliozo:solutionConcept`, vērtība ir jēdziena virsotne no tā paša saraksta |
-| Apjoms | 256 jēdzieni 30 grupās |
+| Apjoms | 224 jēdzieni 30 grupās |
 | Pārlūkot | [Kārtot > pēc jēdziena](/concepts): visi jēdzieni un uzdevumi, kuru formulējumā tie ir; atzīmējot "Termini arī atrisinājumos", (sīkākiem burtiem) redzami arī atrisinājumi, kuros tos izmanto |
 
 ## Uzdevumu un atrisinājumu jēdzieni
@@ -80,9 +80,12 @@ Dažus terminus var atpazīt pēc teksta, kaut arī pats termins tajā nav rakst
 | "kurš uzvar neatkarīgi no pretinieka gājieniem" | `TRM_StrategyConcept` | formulējumam |
 | pilsētas un ceļi, cilvēki, kas cits citu pazīst | `TRM_GraphConcept` | atrisinājumam, ja tajā izmanto grafu |
 | katrs ar katru spēlējis vienu reizi | `TRM_TournamentGraph` | atrisinājumam, ja tajā izmanto grafu |
-| "vai ar šādiem gājieniem var iegūt ..." | `TRM_Invariant` | atrisinājumam, ja tajā atrod invariantu |
-| "pierādīt, ka ir divi ar vienādu ..." | `TRM_PigeonholePrinciple` | atrisinājumam, ja tajā izmanto šo principu |
-| piemērs un pierādījums, ka labāk nav iespējams | `TRM_OptimumProofStructure` | atrisinājumam |
+
+Pierādīšanas paņēmieni nav jēdzieni. Invariants, Dirihlē princips, indukcija vai
+pierādījums no pretējā ir atrisinājuma [metode](/content/ontology_methods)
+(`MTH_Invariant`, `MTH_Pigeonhole` u. c.), bet teorēma, ko izmanto, piemēram, Pitagora
+teorēma, ir [temats](/content/ontology_topics). "Piemēru un pierādījumu, ka labāk nav
+iespējams" izsaka ar [jautājuma tipu](/content/ontology_question_types) `QTY_FindOptimal`.
 
 Teksts ir tikai norāde: no vārdiem "atrast lielāko vērtību" neizriet, ka atrisinājumā
 izmanto `TRM_UpperLowerBound`; jāskatās pats atrisinājums.
@@ -90,7 +93,7 @@ izmanto `TRM_UpperLowerBound`; jāskatās pats atrisinājums.
 ### Vaicājumu šabloni
 
 Šeit `?p` ir uzdevums un `?c` ir jēdziens. Lai meklētu vienu konkrētu jēdzienu, `?c`
-vietā rakstiet tā virsotni, piemēram, `eliozo:TRM_Invariant`.
+vietā rakstiet tā virsotni, piemēram, `eliozo:TRM_EvenOddParity`.
 
 | Jautājums | Šablons |
 |---|---|
@@ -127,7 +130,7 @@ valodas modelis, un tie nav pārbaudīti pa vienam.
 | `eliozo:conceptDomain` | nozare, kurā jēdzienu parasti māca: `Alg`, `Comb`, `Geom` vai `NT` | `"NT"` |
 | `skos:related` | radniecīgi jēdzieni, saite ir abos virzienos | `eliozo:TRM_CompositeNumbers` |
 | `eliozo:typicalTopic` | tipiski [temati](/content/ontology_topics) | `eliozo:Primes` |
-| `eliozo:typicalMethod` | tipiskas [metodes](/content/ontology_methods) | `eliozo:MTH_InvariantMethod` |
+| `eliozo:typicalMethod` | tipiskas [metodes](/content/ontology_methods) | `eliozo:MTH_ModularParity` |
 | `eliozo:typicalGenre` | tipiski [žanri](/content/ontology_genres) | `eliozo:DOM_PrimeFactors` |
 
 Tā kā `eliozo:conceptID` ir valodas birka, salīdziniet to ar `"TRM_PrimeNumbers"@en` vai
@@ -144,7 +147,7 @@ vai `TRM_Graphs`. Līmeņi ir tieši divi.
 * Grupas ir tikai virsraksti. Uzdevumiem un atrisinājumiem piešķir jēdzienus, nevis
   grupas; lai atrastu visu, kas ir grupā, izmantojiet `skos:broader`.
 * `skos:broader` nozīmē "pieder šai grupai", nevis "ir paveids". Piemēram,
-  `TRM_EuclideanAlgorithm` ir grupā `TRM_DivisibilityStructures`.
+  `TRM_GCD` ir grupā `TRM_DivisibilityStructures`.
 * Pēc nozīmes tuvus jēdzienus, arī no dažādām grupām, saista `skos:related`.
 
 ### Jēdziena ievietošana grupā
@@ -187,8 +190,8 @@ uzdevumam ar šo jēdzienu nav obligāti jābūt šim tematam, metodei vai žanr
 
 * No jēdziena *formulējumā* neizriet ne temats, ne metode. Tas var norādīt uz žanru, kas
   arī ir redzams jau pirms risināšanas.
-* Jēdziens *atrisinājumā* pasaka vairāk, it īpaši, ja tas nosauc pierādījuma ideju:
-  atrisinājumā ar `TRM_Invariant` parasti izmanto `MTH_InvariantMethod`.
+* Jēdziens *atrisinājumā* pasaka vairāk: atrisinājumā ar `TRM_EvenOddParity` bieži izmanto
+  `MTH_ModularParity`. Pati metode ir atsevišķa atrisinājuma īpašība.
 
 Lai meklētu uzdevumus pēc temata, metodes vai žanra, lietojiet paša uzdevuma īpašības
 `eliozo:topic`, `eliozo:method` un `eliozo:subdomain`.
@@ -199,7 +202,7 @@ Uzdevumi, kuru formulējumā vai atrisinājumā izmantota gan dalāmība, gan pi
 
 Uzdevumi, sagrupēti pēc formulējuma jēdzieniem, ar latvisko terminu kā apakšvirsrakstu: [atvērt vaicājumu](/advanced_search?queryLabel=onto-concept-by-term).
 
-Uzdevumi, kuriem ir atrisinājums ar invariantu: [atvērt vaicājumu](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+Uzdevumi, kuriem ir atrisinājums ar paritāti: [atvērt vaicājumu](/advanced_search?queryLabel=onto-concept-parity-in-solution).
 
 Saistīts: [modeļi](/content/ontology_models) atsaucas uz jēdzieniem, no kuriem tie
 veidoti.

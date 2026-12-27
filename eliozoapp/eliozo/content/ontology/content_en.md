@@ -115,7 +115,7 @@ user interfaces.
   `eliozo:problemSolution`.
 * **Classifier values** often get a prefix that tells the classifier:
   - `eliozo:TPC_Algebra` — the topic algebra;
-  - `eliozo:MTH_MathematicalInduction` — the method of mathematical induction;
+  - `eliozo:MTH_Induction` — the method of mathematical induction;
   - `eliozo:DOM_Algebra` — one of the 4 domains;
   - `eliozo:GEN_Weighings` — a genre: problems about weighings;
   - `QTY_FindAll` — a question type: find all and prove there are no others;

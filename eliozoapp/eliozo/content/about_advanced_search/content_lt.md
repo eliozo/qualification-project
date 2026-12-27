@@ -31,7 +31,7 @@ yra siauresnė už temą „algebra“). Tipinė užklausa prasideda šiais prie
 | `eliozo:domain` | sritis (viršutinis žanrų lygis) | `"Alg"`, `"Comb"`, `"Geom"`, `"NT"` |
 | `eliozo:subdomain` | žanras | `eliozo:DOM_GridCut` |
 | `eliozo:topic` | tema | `eliozo:Divisibility` |
-| `eliozo:method` | metodas | `eliozo:MTH_InvariantMethod` |
+| `eliozo:method` | visų jo sprendimų metodai | `eliozo:MTH_Invariant` |
 | `eliozo:statementConcept` | sąvoka sąlygoje | `eliozo:TRM_DivisibilityRelation` |
 | `eliozo:questionType` | klausimo tipas | `"QTY_FindAll"` |
 | `eliozo:problemSolution` | sprendimo viršūnė | |
@@ -45,7 +45,8 @@ ar sąvokų.
 
 **Sprendimai** (`eliozo:Solution`) turi `eliozo:solutionText` (Markdown su kalbos žyma),
 `eliozo:solutionTextHtml`, `eliozo:solutionNum` ir `eliozo:solutionConcept` — sprendime
-naudojamas [sąvokas](/content/ontology_concepts), pvz., `eliozo:TRM_Invariant`.
+naudojamas [sąvokas](/content/ontology_concepts), pvz., `eliozo:TRM_EvenOddParity`, ir
+`eliozo:method` — jo [metodus](/content/ontology_methods).
 **Vaizdo įrašai** (`eliozo:Video`)
 turi `eliozo:videoTitle`, `eliozo:videoYoutube` ir `eliozo:videoBookmarks` —
 `eliozo:VideoBookmark` viršūnių sąrašą su `eliozo:videoBookmarkTstamp` (sekundės) ir
@@ -105,7 +106,7 @@ meniu punktuose „Pavyzdžiai“, „Uždavinių tipai“ ir „Teorijos temos�
 * [Sąvokos](/content/ontology_concepts):
   [dalumas ir pirminiai skaičiai](/advanced_search?queryLabel=onto-concept-divisibility-primes),
   [uždaviniai pagal sąvoką](/advanced_search?queryLabel=onto-concept-by-term),
-  [invariantas sprendime](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+  [lyginumas sprendime](/advanced_search?queryLabel=onto-concept-parity-in-solution).
 * [Olimpiados](/content/ontology_olympiads):
   [AMO 5 klasė nuo 2020 m.](/advanced_search?queryLabel=onto-olympiad-amo-grade-5),
   [valstybinių olimpiadų geometrija](/advanced_search?queryLabel=onto-olympiad-national-geometry).

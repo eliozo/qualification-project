@@ -117,7 +117,7 @@ naudotojo sąsajoms.
   `eliozo:problemSolution`.
 * **Klasifikatorių reikšmėms** dažnai pridedamas priešdėlis, nurodantis klasifikatorių:
   - `eliozo:TPC_Algebra` — tema (*topic*) algebra;
-  - `eliozo:MTH_MathematicalInduction` — matematinės indukcijos metodas (*method*);
+  - `eliozo:MTH_Induction` — matematinės indukcijos metodas (*method*);
   - `eliozo:DOM_Algebra` — viena iš 4 sričių (*domain*);
   - `eliozo:GEN_Weighings` — žanras (*genre*): uždaviniai apie svėrimus;
   - `QTY_FindAll` — klausimo tipas (*question type*): rasti visus ir įrodyti, kad kitų

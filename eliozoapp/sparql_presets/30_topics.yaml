@@ -17,9 +17,9 @@ items:
       SELECT ?problemID (CONCAT(?number, " ", ?name) AS ?section)
       WHERE {
         VALUES ?start {
-          eliozo:MTH_PigeonholePrincipleBasic
-          eliozo:MTH_PigeonholePrincipleGeneralized
-          eliozo:MTH_ContinuousPigeonholePrinciple
+          eliozo:MTH_PigeonholeBasic
+          eliozo:MTH_PigeonholeGeneralized
+          eliozo:MTH_PigeonholeContinuous
         }
         ?method skos:broader* ?start ;
                 eliozo:methodNumber ?number ;
@@ -37,7 +37,7 @@ items:
       PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
       SELECT ?problemID (CONCAT(?number, " ", ?name) AS ?section)
       WHERE {
-        ?method skos:broader* eliozo:MTH_InvariantMethod ;
+        ?method skos:broader* eliozo:MTH_Invariant ;
                 eliozo:methodNumber ?number ;
                 eliozo:methodName ?name .
         ?p eliozo:method ?method ;

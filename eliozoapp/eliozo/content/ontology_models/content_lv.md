@@ -27,7 +27,7 @@ Katram modelim ir nosaukums latviski un angliski, apraksts latviski, nozare (`Al
 `Comb`, `Geom`, `NT`), jēdzienu grupa, klašu līmenis un atsauces:
 
 * `MethodRef`: [metode](/content/ontology_methods), ko modelim parasti lieto,
-  piem., `MTH_AlgebraicModel`;
+  piem., `MTH_InterpretationAlgebraic`;
 * `TopicRefs`: saistītie [temati](/content/ontology_topics);
 * `ConceptRefs`: [jēdzieni](/content/ontology_concepts), no kuriem modelis veidots.
 

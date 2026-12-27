@@ -81,7 +81,7 @@ items:
           WHERE {
             ?p eliozo:problemID ?problemID ;
                eliozo:method ?method .
-            ?method skos:broader* eliozo:MTH_InvariantMethod ;
+            ?method skos:broader* eliozo:MTH_Invariant ;
                     eliozo:methodName ?name .
           }
           ORDER BY ?name ?problemID
@@ -97,7 +97,7 @@ items:
             ?p eliozo:problemID ?problemID ;
                eliozo:problemGrade ?grade ;
                eliozo:method ?method .
-            ?method skos:broader* eliozo:MTH_MathematicalInduction .
+            ?method skos:broader* eliozo:MTH_Induction .
             FILTER (?grade >= 9)
           }
           ORDER BY ?grade ?problemID
@@ -233,16 +233,16 @@ items:
             ?concept eliozo:termLV ?term .
           }
           ORDER BY ?term ?problemID
-      - title: {lv: "Invariants risinājumā", en: "Invariant in a solution", lt: "Invariantas sprendime"}
-        label: onto-concept-suggested-invariant
+      - title: {lv: "Paritāte risinājumā", en: "Parity in a solution", lt: "Lyginumas sprendime"}
+        label: onto-concept-parity-in-solution
         query: |
-          # Problems with a solution that uses an invariant.
+          # Problems with a solution that uses parity (even and odd numbers).
           # Documentation: /content/ontology_concepts
           PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
           SELECT DISTINCT ?problemID
           WHERE {
             ?p eliozo:problemID ?problemID ;
-               eliozo:problemSolution/eliozo:solutionConcept eliozo:TRM_Invariant .
+               eliozo:problemSolution/eliozo:solutionConcept eliozo:TRM_EvenOddParity .
           }
           ORDER BY ?problemID
 

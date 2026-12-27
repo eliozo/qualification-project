@@ -118,7 +118,7 @@ identifikatorus (GUID), kas nav domāti lietotāju saskarnēm.
   `eliozo:problemSolution`.
 * **Klasifikatoru vērtībām** bieži pievieno prefiksu, kas norāda klasifikatoru:
   - `eliozo:TPC_Algebra` — temats (*topic*) algebra;
-  - `eliozo:MTH_MathematicalInduction` — matemātiskās indukcijas metode (*method*);
+  - `eliozo:MTH_Induction` — matemātiskās indukcijas metode (*method*);
   - `eliozo:DOM_Algebra` — viena no 4 nozarēm (*domain*);
   - `eliozo:GEN_Weighings` — žanrs (*genre*): uzdevumi par svēršanu;
   - `QTY_FindAll` — jautājuma tips (*question type*): atrast visus un pamatot, ka

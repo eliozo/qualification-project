@@ -8,7 +8,7 @@ this problem about mathematically?* See also the [ontology overview](/ontology).
 |---|---|
 | Class | `eliozo:Topic` |
 | Problem property | `eliozo:topic`, value is a topic node, e.g. `eliozo:Divisibility` |
-| Size | 637 topics on up to five levels |
+| Size | 690 topics on up to five levels |
 | Browse | [Order > by Topic](/topics), [Topics Table](/topics_table) |
 
 ## Properties of a topic

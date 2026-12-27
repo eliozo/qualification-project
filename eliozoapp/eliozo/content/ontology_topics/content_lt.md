@@ -8,7 +8,7 @@ matematiškai yra šis uždavinys?* Žr. taip pat [ontologijos apžvalgą](/onto
 |---|---|
 | Klasė | `eliozo:Topic` |
 | Uždavinio savybė | `eliozo:topic`, reikšmė yra temos viršūnė, pvz., `eliozo:Divisibility` |
-| Apimtis | 637 temos iki penkių lygių |
+| Apimtis | 690 temos iki penkių lygių |
 | Naršyti | [Rikiuoti > pagal temą](/topics), [temų lentelė](/topics_table) |
 
 ## Temos savybės

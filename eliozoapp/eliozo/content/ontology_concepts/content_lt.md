@@ -1,7 +1,7 @@
 # Sąvokos
 
 **Sąvoka** yra matematinė sąvoka iš uždavinio sąlygos arba konkretaus sprendimo,
-pavyzdžiui, `pirminis skaičius`, `kvadratinė šaknis`, `trikampis`, `invariantas`.
+pavyzdžiui, `pirminis skaičius`, `kvadratinė šaknis`, `trikampis`, `lyginumas`.
 Sąvokos padeda rasti uždavinius pagal jų žodyną ir matyti, kuriuos terminus mokinys turi
 žinoti. Žr. taip pat [ontologijos apžvalgą](/ontology).
 Uždavinių sąlygoms ir sprendimams naudojamas **vienas bendras sąvokų sąrašas**.
@@ -11,7 +11,7 @@ Uždavinių sąlygoms ir sprendimams naudojamas **vienas bendras sąvokų sąra�
 | Klasė | `eliozo:Concept` |
 | Uždavinio savybė | `eliozo:statementConcept`, reikšmė yra sąvokos viršūnė, pvz., `eliozo:TRM_PrimeNumbers` |
 | Sprendimo savybė | `eliozo:solutionConcept`, reikšmė yra sąvokos viršūnė iš to paties sąrašo |
-| Apimtis | 256 sąvokos 30 grupių |
+| Apimtis | 224 sąvokos 30 grupių |
 | Naršyti | [Rikiuoti > pagal sąvoką](/concepts): visos sąvokos ir uždaviniai, kurių sąlygoje jos yra; pažymėjus „Terminai ir sprendimuose“, (smulkesniu šriftu) matomi ir sprendimai, kuriuose jos naudojamos |
 
 ## Uždavinių ir sprendimų sąvokos
@@ -81,9 +81,12 @@ Kai kuriuos terminus galima atpažinti iš teksto, nors pats terminas jame nepar
 | „kas laimi nepriklausomai nuo priešininko ėjimų“ | `TRM_StrategyConcept` | sąlygai |
 | miestai ir keliai, vieni kitus pažįstantys žmonės | `TRM_GraphConcept` | sprendimui, jei jame naudojamas grafas |
 | kiekvienas su kiekvienu žaidė vieną kartą | `TRM_TournamentGraph` | sprendimui, jei jame naudojamas grafas |
-| „ar tokiais ėjimais galima gauti ...“ | `TRM_Invariant` | sprendimui, jei jame randamas invariantas |
-| „įrodykite, kad yra du su vienodu ...“ | `TRM_PigeonholePrinciple` | sprendimui, jei jame naudojamas šis principas |
-| pavyzdys ir įrodymas, kad geriau neįmanoma | `TRM_OptimumProofStructure` | sprendimui |
+
+Įrodymo būdai nėra sąvokos. Invariantas, Dirichlė principas, indukcija ar įrodymas
+prieštaros būdu yra sprendimo [metodas](/content/ontology_methods) (`MTH_Invariant`,
+`MTH_Pigeonhole` ir kt.), o taikoma teorema, pavyzdžiui, Pitagoro teorema, yra
+[tema](/content/ontology_topics). „Pavyzdį ir įrodymą, kad geriau neįmanoma“ nusako
+[klausimo tipas](/content/ontology_question_types) `QTY_FindOptimal`.
 
 Tekstas yra tik užuomina: iš žodžių „raskite didžiausią reikšmę“ neišplaukia, kad sprendime
 naudojama `TRM_UpperLowerBound`; reikia žiūrėti į patį sprendimą.
@@ -91,7 +94,7 @@ naudojama `TRM_UpperLowerBound`; reikia žiūrėti į patį sprendimą.
 ### Užklausų šablonai
 
 Čia `?p` yra uždavinys, o `?c` — sąvoka. Norėdami ieškoti vienos konkrečios sąvokos,
-vietoj `?c` rašykite jos viršūnę, pavyzdžiui, `eliozo:TRM_Invariant`.
+vietoj `?c` rašykite jos viršūnę, pavyzdžiui, `eliozo:TRM_EvenOddParity`.
 
 | Klausimas | Šablonas |
 |---|---|
@@ -128,7 +131,7 @@ patikrintos po vieną.
 | `eliozo:conceptDomain` | sritis, kurioje sąvokos paprastai mokoma: `Alg`, `Comb`, `Geom` arba `NT` | `"NT"` |
 | `skos:related` | giminingos sąvokos, ryšys yra abiem kryptimis | `eliozo:TRM_CompositeNumbers` |
 | `eliozo:typicalTopic` | tipinės [temos](/content/ontology_topics) | `eliozo:Primes` |
-| `eliozo:typicalMethod` | tipiniai [metodai](/content/ontology_methods) | `eliozo:MTH_InvariantMethod` |
+| `eliozo:typicalMethod` | tipiniai [metodai](/content/ontology_methods) | `eliozo:MTH_ModularParity` |
 | `eliozo:typicalGenre` | tipiniai [žanrai](/content/ontology_genres) | `eliozo:DOM_PrimeFactors` |
 
 Kadangi `eliozo:conceptID` turi kalbos žymą, lyginkite jį su `"TRM_PrimeNumbers"@en` arba
@@ -145,7 +148,7 @@ Kiekviena sąvoka priklauso vienai teminei grupei, pavyzdžiui,
 * Grupės yra tik antraštės. Uždaviniams ir sprendimams priskiriamos sąvokos, o ne grupės;
   norėdami rasti viską, kas yra grupėje, naudokite `skos:broader`.
 * `skos:broader` reiškia „priklauso šiai grupei“, o ne „yra rūšis“. Pavyzdžiui,
-  `TRM_EuclideanAlgorithm` yra grupėje `TRM_DivisibilityStructures`.
+  `TRM_GCD` yra grupėje `TRM_DivisibilityStructures`.
 * Artimos reikšmės sąvokas, taip pat ir iš skirtingų grupių, sieja `skos:related`.
 
 ### Sąvokos priskyrimas grupei
@@ -192,8 +195,8 @@ pasiūlymai, kur ieškoti toliau: uždavinys su šia sąvoka nebūtinai turi tą
 
 * Iš sąvokos *sąlygoje* neišplaukia nei tema, nei metodas. Ji gali nurodyti žanrą, kuris
   taip pat matomas dar prieš sprendžiant.
-* Sąvoka *sprendime* pasako daugiau, ypač jei ji įvardija įrodymo idėją: sprendime su
-  `TRM_Invariant` paprastai naudojamas `MTH_InvariantMethod`.
+* Sąvoka *sprendime* pasako daugiau: sprendime su `TRM_EvenOddParity` dažnai naudojamas
+  `MTH_ModularParity`. Pats metodas yra atskira sprendimo savybė.
 
 Norėdami ieškoti uždavinių pagal temą, metodą ar žanrą, naudokite paties uždavinio
 savybes `eliozo:topic`, `eliozo:method` ir `eliozo:subdomain`.
@@ -204,6 +207,6 @@ Uždaviniai, kurių sąlygoje arba sprendime naudojamas ir dalumas, ir pirminiai
 
 Uždaviniai, sugrupuoti pagal sąlygos sąvokas, su latvišku terminu kaip paantrašte: [atverti užklausą](/advanced_search?queryLabel=onto-concept-by-term).
 
-Uždaviniai, turintys sprendimą su invariantu: [atverti užklausą](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+Uždaviniai, turintys sprendimą su lyginumu: [atverti užklausą](/advanced_search?queryLabel=onto-concept-parity-in-solution).
 
 Susiję: [modeliai](/content/ontology_models) nurodo sąvokas, iš kurių jie sudaryti.

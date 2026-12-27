@@ -21,8 +21,8 @@ store, so it cannot be used in queries yet.
 
 Every hint type has a Latvian and an English title and description, and many have a
 `Suggests` reference to the [methods](/content/ontology_methods) they lead to; for
-example `LookForInvariant` suggests `MTH_InvariantMethod`, `DrawPicture` suggests
-`MTH_GeometricInterpretation` and `ExampleAndBound` is the usual structure of a
+example `LookForInvariant` suggests `MTH_Invariant`, `DrawPicture` suggests
+`MTH_InterpretationGeometric` and `ExampleAndBound` is the usual structure of a
 `FindOptimal` [question](/content/ontology_question_types).
 
 The list is kept in the "hintTypes" tab of the Eliozo metadata spreadsheet.

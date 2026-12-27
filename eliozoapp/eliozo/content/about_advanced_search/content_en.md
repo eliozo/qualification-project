@@ -33,7 +33,7 @@ with these prefix definitions:
 | `eliozo:domain` | domain (top level of the genres) | `"Alg"`, `"Comb"`, `"Geom"`, `"NT"` |
 | `eliozo:subdomain` | genre | `eliozo:DOM_GridCut` |
 | `eliozo:topic` | topic | `eliozo:Divisibility` |
-| `eliozo:method` | method | `eliozo:MTH_InvariantMethod` |
+| `eliozo:method` | methods of all its solutions | `eliozo:MTH_Invariant` |
 | `eliozo:statementConcept` | concept in the statement | `eliozo:TRM_DivisibilityRelation` |
 | `eliozo:questionType` | question type | `"QTY_FindAll"` |
 | `eliozo:problemSolution` | a solution node | |
@@ -48,7 +48,8 @@ concepts.
 **Solutions** (`eliozo:Solution`) have `eliozo:solutionText` (Markdown, with a
 language tag), `eliozo:solutionTextHtml`, `eliozo:solutionNum` and
 `eliozo:solutionConcept`, the [concepts](/content/ontology_concepts) that the solution
-uses, e.g. `eliozo:TRM_Invariant`. **Videos**
+uses, e.g. `eliozo:TRM_EvenOddParity`, and `eliozo:method`, its
+[methods](/content/ontology_methods). **Videos**
 (`eliozo:Video`) have `eliozo:videoTitle`, `eliozo:videoYoutube` and
 `eliozo:videoBookmarks`, a list of `eliozo:VideoBookmark` nodes with
 `eliozo:videoBookmarkTstamp` (seconds) and `eliozo:videoBookmarkText`.
@@ -107,7 +108,7 @@ above the query field; more examples are in the items "Examples", "Problem types
 * [Concepts](/content/ontology_concepts):
   [divisibility and primes](/advanced_search?queryLabel=onto-concept-divisibility-primes),
   [problems by concept](/advanced_search?queryLabel=onto-concept-by-term),
-  [invariant in a solution](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+  [parity in a solution](/advanced_search?queryLabel=onto-concept-parity-in-solution).
 * [Olympiads](/content/ontology_olympiads):
   [AMO grade 5 since 2020](/advanced_search?queryLabel=onto-olympiad-amo-grade-5),
   [geometry in national olympiads](/advanced_search?queryLabel=onto-olympiad-national-geometry).

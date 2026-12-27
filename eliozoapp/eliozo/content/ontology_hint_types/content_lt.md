@@ -21,8 +21,8 @@ nėra, todėl užklausose jo dar negalima naudoti.
 
 Kiekvienas užuominos tipas turi pavadinimą ir aprašymą latviškai ir angliškai, o
 daugelis turi nuorodą `Suggests` į [metodus](/content/ontology_methods), prie kurių
-jis veda; pavyzdžiui, `LookForInvariant` siūlo `MTH_InvariantMethod`, `DrawPicture`
-siūlo `MTH_GeometricInterpretation`, o `ExampleAndBound` yra įprasta
+jis veda; pavyzdžiui, `LookForInvariant` siūlo `MTH_Invariant`, `DrawPicture`
+siūlo `MTH_InterpretationGeometric`, o `ExampleAndBound` yra įprasta
 [klausimo](/content/ontology_question_types) `FindOptimal` sprendimo struktūra.
 
 Sąrašas tvarkomas Eliozo metaduomenų skaičiuoklės skirtuke „hintTypes“.

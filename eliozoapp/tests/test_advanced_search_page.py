@@ -37,13 +37,13 @@ def test_query_label_runs_the_preset_and_takes_precedence(client):
     from blueprints.advanced_search import load_presets, preset_by_label
     menu, queries = load_presets('lv')
     pigeonhole = preset_by_label(menu, queries, 'pigeonhole')
-    assert pigeonhole and 'MTH_PigeonholePrincipleBasic' in pigeonhole
+    assert pigeonhole and 'MTH_PigeonholeBasic' in pigeonhole
     with mock.patch('blueprints.advanced_search.run_query', return_value=([ROW], False)) as run:
         html = client.get('/advanced_search',
                           query_string={'queryLabel': 'pigeonhole', 'query': QUERY}).get_data(as_text=True)
     run.assert_called_once_with(pigeonhole, 100)
     assert 'http://localhost/advanced_search?queryLabel=pigeonhole' in html   # the canned link
-    assert 'MTH_PigeonholePrincipleBasic' in html                              # query in the text field
+    assert 'MTH_PigeonholeBasic' in html                              # query in the text field
 
 
 def test_unknown_query_label(client):

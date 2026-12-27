@@ -8,7 +8,7 @@ matemātiski ir šis uzdevums?* Skatīt arī [ontoloģijas pārskatu](/ontology)
 |---|---|
 | Klase | `eliozo:Topic` |
 | Uzdevuma īpašība | `eliozo:topic`, vērtība ir temata virsotne, piem., `eliozo:Divisibility` |
-| Apjoms | 637 temati līdz pieciem līmeņiem |
+| Apjoms | 690 temati līdz pieciem līmeņiem |
 | Pārlūkot | [Kārtot > pēc tēmas](/topics), [tēmu tabula](/topics_table) |
 
 ## Temata īpašības

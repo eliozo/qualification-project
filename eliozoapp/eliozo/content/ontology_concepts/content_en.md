@@ -1,7 +1,7 @@
 # Concepts
 
 A **concept** is a mathematical notion from a problem statement or
-a specific solution such as `prime number`, `square root`, `triangle`, `invariant`.
+a specific solution such as `prime number`, `square root`, `triangle`, `parity`.
 Concepts help to find problems by their vocabulary and to see which terms a student
 must know. See also the [ontology overview](/ontology).
 There is **one list of concepts** used both for problem statements and solutions.
@@ -11,7 +11,7 @@ There is **one list of concepts** used both for problem statements and solutions
 | Class | `eliozo:Concept` |
 | Problem property | `eliozo:statementConcept`, value is a concept node, e.g. `eliozo:TRM_PrimeNumbers` |
 | Solution property | `eliozo:solutionConcept`, value is a concept node from the same list |
-| Size | 256 concepts in 30 groups |
+| Size | 224 concepts in 30 groups |
 | Browse | [Order > by Concept](/concepts): all concepts and the problems that have them in the statement; tick "Terms in solutions too" to see (in smaller print) also the solutions that use them |
 
 ## Concepts of problems and solutions
@@ -79,9 +79,13 @@ Some terms are recognised by the wording, although the term itself is not writte
 | "who wins, regardless of the opponent's moves" | `TRM_StrategyConcept` | statement |
 | cities and roads, people who know each other | `TRM_GraphConcept` | solution, if it uses a graph |
 | everyone has played everyone once | `TRM_TournamentGraph` | solution, if it uses a graph |
-| "can one obtain ... by such moves" | `TRM_Invariant` | solution, if it finds an invariant |
-| "prove that there are two with the same ..." | `TRM_PigeonholePrinciple` | solution, if it uses the principle |
-| an example and a proof that nothing better is possible | `TRM_OptimumProofStructure` | solution |
+
+Ways of proving are not concepts. An invariant, the pigeonhole principle, induction or
+proof by contradiction is a [method](/content/ontology_methods) of the solution
+(`MTH_Invariant`, `MTH_Pigeonhole` etc.), and a theorem that is applied, such as the
+Pythagorean theorem, is a [topic](/content/ontology_topics). "An example and a proof that
+nothing better is possible" is expressed by the
+[question type](/content/ontology_question_types) `QTY_FindOptimal`.
 
 The wording is only a hint: "find the largest value" does not mean that the solution uses
 `TRM_UpperLowerBound`; look at the solution itself.
@@ -89,7 +93,7 @@ The wording is only a hint: "find the largest value" does not mean that the solu
 ### Patterns for queries
 
 Here `?p` is a problem and `?c` is a concept. To look for one particular concept, write
-its node, such as `eliozo:TRM_Invariant`, in place of `?c`.
+its node, such as `eliozo:TRM_EvenOddParity`, in place of `?c`.
 
 | Question | Pattern |
 |---|---|
@@ -126,7 +130,7 @@ model and have not been reviewed one by one.
 | `eliozo:conceptDomain` | where the concept is usually taught: `Alg`, `Comb`, `Geom` or `NT` | `"NT"` |
 | `skos:related` | related concepts, in both directions | `eliozo:TRM_CompositeNumbers` |
 | `eliozo:typicalTopic` | typical [topics](/content/ontology_topics) | `eliozo:Primes` |
-| `eliozo:typicalMethod` | typical [methods](/content/ontology_methods) | `eliozo:MTH_InvariantMethod` |
+| `eliozo:typicalMethod` | typical [methods](/content/ontology_methods) | `eliozo:MTH_ModularParity` |
 | `eliozo:typicalGenre` | typical [genres](/content/ontology_genres) | `eliozo:DOM_PrimeFactors` |
 
 Because `eliozo:conceptID` has a language tag, compare it with `"TRM_PrimeNumbers"@en` or
@@ -143,7 +147,7 @@ Every concept belongs to one thematic group, such as `TRM_DivisibilityStructures
 * Groups are only headings. Problems and solutions are labelled with concepts, never
   with groups; to find everything in a group, follow `skos:broader`.
 * `skos:broader` means "belongs to this group", not "is a kind of". For example,
-  `TRM_EuclideanAlgorithm` is in the group `TRM_DivisibilityStructures`.
+  `TRM_GCD` is in the group `TRM_DivisibilityStructures`.
 * Concepts that are close in meaning, also from different groups, are linked by
   `skos:related`.
 
@@ -188,8 +192,8 @@ next: a problem with the concept does not have to have that topic, method or gen
 
 * A concept in a *statement* implies no topic and no method. It may hint at a genre,
   which is also visible before solving.
-* A concept in a *solution* says more, especially if it names an idea of proof:
-  a solution with `TRM_Invariant` usually uses `MTH_InvariantMethod`.
+* A concept in a *solution* says more: a solution with `TRM_EvenOddParity` often uses
+  `MTH_ModularParity`. The method itself is a separate property of the solution.
 
 To find problems by topic, method or genre, use the properties of the problem itself:
 `eliozo:topic`, `eliozo:method` and `eliozo:subdomain`.
@@ -200,7 +204,7 @@ Problems that use both divisibility and prime numbers, in the statement or in a 
 
 Problems grouped by the concepts of their statements, with the Latvian term as subtitle: [open the query](/advanced_search?queryLabel=onto-concept-by-term).
 
-Problems with a solution that uses an invariant: [open the query](/advanced_search?queryLabel=onto-concept-suggested-invariant).
+Problems with a solution that uses parity: [open the query](/advanced_search?queryLabel=onto-concept-parity-in-solution).
 
 Related: [models](/content/ontology_models) refer to the concepts they are built
 from.

@@ -28,7 +28,7 @@ Kiekvienas modelis turi pavadinimą latviškai ir angliškai, aprašymą latviš
 (`Alg`, `Comb`, `Geom`, `NT`), sąvokų grupę, klasių lygį ir nuorodas:
 
 * `MethodRef`: [metodas](/content/ontology_methods), kuris modeliui paprastai
-  taikomas, pvz., `MTH_AlgebraicModel`;
+  taikomas, pvz., `MTH_InterpretationAlgebraic`;
 * `TopicRefs`: susijusios [temos](/content/ontology_topics);
 * `ConceptRefs`: [sąvokos](/content/ontology_concepts), iš kurių modelis sudarytas.
 
