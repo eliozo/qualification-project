@@ -57,11 +57,74 @@ def test_all_metadata_types_are_documented():
                     'ontology_question_types', 'ontology_topics']
 
 
+def _math_problems(text):
+    """Misuses of "$" in a Markdown document (an empty list if there are none).
+
+    Formulas are allowed: ``$...$`` inline and ``$$...$$`` displayed. A "$" that
+    does not delimit a formula would make mathBeautify typeset ordinary text:
+
+    * an unpaired "$" in a paragraph, list item or table row;
+    * a "$" next to a space inside the formula ("costs 5$ or 6$ now");
+    * a "$" in a code block or in `code`, where it has to be shown literally
+      (write it as ``&#36;`` in an HTML ``<code>`` element).
+    """
+    problems = []
+    prose = []
+    for line in text.split('\n'):
+        if line.startswith('    ') and '$' in line:
+            problems.append('"$" in a code block: %s' % line.strip())
+        # Table rows and list items are checked separately, so that two
+        # unpaired dollars do not make a pair.
+        if line.startswith('    '):
+            line = ''
+        prose.append('\n\n' + line if re.match(r'\s*(\||[-*] |\d+\. |#)', line) else line)
+    for block in re.split(r'\n\s*\n', '\n'.join(prose)):
+        for code in re.findall(r'`[^`]*`', block):
+            if '$' in code:
+                problems.append('"$" in code: %s' % code)
+        block = re.sub(r'`[^`]*`', '', block)
+        block = re.sub(r'\$\$[^$]+\$\$', '', block)
+        for formula in re.findall(r'\$([^$]+)\$', block):
+            if formula != formula.strip():
+                problems.append('space next to "$": $%s$' % formula)
+        if '$' in re.sub(r'\$[^$]+\$', '', block):
+            problems.append('unpaired "$": %s' % block.strip())
+    return problems
+
+
 @pytest.mark.parametrize('doc', DOCS)
 @pytest.mark.parametrize('lang', LANGS)
-def test_document_exists_and_has_no_stray_dollars(doc, lang):
-    # A "$" would be taken as the start of a LaTeX formula by mathBeautify.
-    assert '$' not in _text(doc, lang)
+def test_document_exists_and_its_math_is_well_formed(doc, lang):
+    assert _math_problems(_text(doc, lang)) == []
+
+
+@pytest.mark.parametrize('text', [
+    'for every $n$ there is\nan $m > n$',
+    '$$\n\\frac{1}{2}\n$$',
+    '| "which $n$?" | `QTY_FindAll` | each $n$ |',
+    'no formulas at all',
+])
+def test_math_check_accepts_formulas(text):
+    assert _math_problems(text) == []
+
+
+@pytest.mark.parametrize('text', [
+    'a price of 5$ only',
+    'from 5$ to 6$ each',
+    '- item $n\n- item m$',
+    '| $n | m$ |\n| $k |',
+    'a regex `\\d+$` in code',
+    '    SELECT $x WHERE',
+])
+def test_math_check_rejects_stray_dollars(text):
+    assert _math_problems(text) != []
+
+
+def test_formulas_reach_mathjax(client):
+    _set_lang(client, 'lv')
+    html = client.get('/content/ontology_question_types').get_data(as_text=True)
+    assert r"<span class='math inline'>\(n\)</span>" in html
+    assert '$n$' not in html and 'LATEX_PH' not in html
 
 
 @pytest.mark.parametrize('doc', DOCS)

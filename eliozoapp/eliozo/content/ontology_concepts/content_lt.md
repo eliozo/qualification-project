@@ -72,7 +72,7 @@ Kai kuriuos terminus galima atpažinti iš teksto, nors pats terminas jame nepar
 
 | Tekste sakoma | Sąvoka | Kam priskirti |
 |---|---|---|
-| „išspręskite sveikaisiais skaičiais“, „raskite visus sveikuosius x, y“ | `TRM_DiophantineEquation` | sąlygai |
+| „išspręskite sveikaisiais skaičiais“, „raskite visus sveikuosius $x$, $y$“ | `TRM_DiophantineEquation` | sąlygai |
 | raidės pakeičia skaitmenis | `TRM_Cryptarithm` | sąlygai |
 | „dešimtženklis skaičius“ | `TRM_DigitCount` | sąlygai |
 | „su kuriomis a reikšmėmis lygtis ...“ | `TRM_ParameterConcept` | sąlygai |

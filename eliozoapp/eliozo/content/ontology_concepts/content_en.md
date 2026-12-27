@@ -70,7 +70,7 @@ Some terms are recognised by the wording, although the term itself is not writte
 
 | The text says | Concept | Assign to |
 |---|---|---|
-| "solve in integers", "find all integers x, y" | `TRM_DiophantineEquation` | statement |
+| "solve in integers", "find all integers $x$, $y$" | `TRM_DiophantineEquation` | statement |
 | letters stand for digits | `TRM_Cryptarithm` | statement |
 | "a ten-digit number" | `TRM_DigitCount` | statement |
 | "for which values of a does the equation ..." | `TRM_ParameterConcept` | statement |

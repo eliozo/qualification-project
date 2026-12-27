@@ -71,7 +71,7 @@ Dažus terminus var atpazīt pēc teksta, kaut arī pats termins tajā nav rakst
 
 | Tekstā teikts | Jēdziens | Kam piešķirt |
 |---|---|---|
-| "atrisināt veselos skaitļos", "atrast visus veselos x, y" | `TRM_DiophantineEquation` | formulējumam |
+| "atrisināt veselos skaitļos", "atrast visus veselos $x$, $y$" | `TRM_DiophantineEquation` | formulējumam |
 | burti aizstāj ciparus | `TRM_Cryptarithm` | formulējumam |
 | "desmitciparu skaitlis" | `TRM_DigitCount` | formulējumam |
 | "kurām a vērtībām vienādojumam ..." | `TRM_ParameterConcept` | formulējumam |
