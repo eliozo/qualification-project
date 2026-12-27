@@ -31,16 +31,17 @@ def getSPARQLconcepts():
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
-SELECT ?concept ?termLV ?termEN ?conceptID ?descLV ?problemID ?L1 ?L2 WHERE {
+SELECT ?concept ?conceptID ?termEN ?termLV ?termLT ?descEN ?descLV ?descLT ?problemID ?L1 ?L2 WHERE {
   ?concept a eliozo:Concept ;
-           eliozo:termLV ?termLV ;
            eliozo:termEN ?termEN ;
            eliozo:conceptID ?conceptID ;
            eliozo:sorter_L1 ?L1 ;
            eliozo:sorter_L2 ?L2 .
-  OPTIONAL {
-    ?concept eliozo:descLV ?descLV .
-  }
+  OPTIONAL { ?concept eliozo:termLV ?termLV . }
+  OPTIONAL { ?concept eliozo:termLT ?termLT . }
+  OPTIONAL { ?concept eliozo:descEN ?descEN . }
+  OPTIONAL { ?concept eliozo:descLV ?descLV . }
+  OPTIONAL { ?concept eliozo:descLT ?descLT . }
   OPTIONAL {
     ?problem eliozo:statementConcept ?concept ;
              eliozo:problemID ?problemID .

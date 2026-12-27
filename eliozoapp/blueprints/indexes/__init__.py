@@ -1,5 +1,7 @@
 import json
 from flask import Blueprint, render_template, request, session
+from flask_babel import gettext
+from markupsafe import escape
 from eliozo.webmd_utils import fix_image_links, mathBeautify
 from eliozo_dao.indexes_repository import (
     getSPARQLtopics,
@@ -220,7 +222,12 @@ def getGenres():
 
 @indexes_bp.route('/concepts', methods=['GET','POST'])
 def getConcepts():
+    lang = session.get('lang', 'lv')
     concepts_problems = json.loads(getSPARQLconcepts())
+
+    def text(item, name):
+        # Plain text with LaTeX formulas; "<" in a formula must not become a tag
+        return mathBeautify(str(escape(item[name]['value']))) if name in item else ''
 
     concept_list = []
     current_concept = "NA"
@@ -228,20 +235,19 @@ def getConcepts():
     for item in concepts_problems['results']['bindings']:
         concept = item['concept']['value']
         if concept != current_concept:
-            descLV = ''
-            if 'descLV' in item:
-                descLV = mathBeautify(item['descLV']['value'])
-
             current_concept = concept
+            term_en = text(item, 'termEN')
+            term = text(item, 'term' + lang.upper()) or term_en
             # current_problems is stored by reference, so problems of the same
             # concept found on later rows are picked up by the entry below.
             current_problems = []
             concept_list.append({
                 'isGroup': item['L2']['value'] == '0',
-                'termLV': item['termLV']['value'],
-                'termEN': item['termEN']['value'],
                 'conceptID': item['conceptID']['value'],
-                'descLV': descLV,
+                'term': term,
+                # English term in parentheses; empty if it would repeat the title
+                'termEN': term_en if term != term_en else '',
+                'description': text(item, 'desc' + lang.upper()),
                 'problems': current_problems
             })
 
@@ -258,7 +264,7 @@ def getConcepts():
                 'title': 'Concepts'
             }
         ],
-        'title': 'Jēdzieni'
+        'title': gettext('Concepts')
     }
     return render_template('concepts_content.html', **template_context)
 

@@ -1,4 +1,4 @@
-"""/concepts lists the whole concept vocabulary; a problem page shows its statementConcept."""
+"""/concepts lists (in the UI language) the whole concept vocabulary; a problem page shows its statementConcept."""
 
 import re
 
@@ -12,7 +12,9 @@ eliozo:TRM_Sets a eliozo:Concept ; eliozo:conceptID "TRM_Sets"@en ; eliozo:sorte
 eliozo:TRM_Divisibility a eliozo:Concept ; eliozo:conceptID "TRM_Divisibility"@en ;
     eliozo:sorter_L1 2 ; eliozo:sorter_L2 0 ; eliozo:termLV "Dalāmība"@lv ; eliozo:termEN "Divisibility"@en .
 eliozo:TRM_PrimeNumbers a eliozo:Concept ; eliozo:conceptID "TRM_PrimeNumbers"@en ;
-    eliozo:sorter_L1 2 ; eliozo:sorter_L2 2 ; eliozo:termLV "Pirmskaitļi"@lv ; eliozo:termEN "Prime numbers"@en .
+    eliozo:sorter_L1 2 ; eliozo:sorter_L2 2 ; eliozo:termLV "Pirmskaitļi"@lv ; eliozo:termEN "Prime numbers"@en ;
+    eliozo:termLT "Pirminiai skaičiai"@lt ; eliozo:descEN "If $1<b<p$, then"@en ;
+    eliozo:descLV "Apraksts"@lv ; eliozo:descLT "Aprašymas"@lt .
 eliozo:TRM_GCD a eliozo:Concept ; eliozo:conceptID "TRM_GCD"@en ;
     eliozo:sorter_L1 2 ; eliozo:sorter_L2 6 ; eliozo:termLV "LKD"@lv ; eliozo:termEN "GCD"@en .
 eliozo:LV.AMO.2011.7.1 a eliozo:Problem ; eliozo:problemID "LV.AMO.2011.7.1" ;
@@ -37,13 +39,39 @@ def client(monkeypatch):
     return eliozo.create_app({'TESTING': True}).test_client()
 
 
-def test_all_concepts_in_sheet_order(client):
+def _rows(client, lang):
+    with client.session_transaction() as s:
+        s['lang'] = lang
     response = client.get('/concepts')
     assert response.status_code == 200
-    rows = re.findall(r'<tr class="(?:odd|even)">(.*?)</tr>', response.get_data(as_text=True), re.S)
-    names = [re.sub(r'<[^>]+>', '', re.search(r'<td>(.*?)</td>', row, re.S).group(1)) for row in rows]
-    assert names == ['Divisibility', 'Prime numbers', 'GCD', 'Sets']
-    assert [len(re.findall(r'problemid=', row)) for row in rows] == [0, 2, 0, 0]
+    html = response.get_data(as_text=True)
+    headers = re.findall(r'<th>(.*?)</th>', html)
+    rows = [re.findall(r'<td>(.*?)</td>', row, re.S)
+            for row in re.findall(r'<tr class="(?:odd|even)">(.*?)</tr>', html, re.S)]
+    assert all(len(row) == len(headers) == 2 for row in rows)
+    return headers, rows
+
+
+def _title(cell):
+    return re.sub(r'<[^>]+>', '', cell.split('<br')[0]).strip()
+
+
+def test_all_concepts_in_sheet_order(client):
+    _, rows = _rows(client, 'en')
+    assert [_title(row[0]) for row in rows] == ['Divisibility', 'Prime numbers', 'GCD', 'Sets']
+    assert [row[1].count('problemid=') for row in rows] == [0, 2, 0, 0]
+
+
+@pytest.mark.parametrize('lang, headers, title, description', [
+    ('en', ['Concept', 'Problems'], 'Prime numbers', 'If <span class=\'math inline\'>\\(1&lt;b&lt;p\\)</span>, then'),
+    ('lv', ['Jēdziens', 'Uzdevumi'], 'Pirmskaitļi (Prime numbers)', 'Apraksts'),
+    ('lt', ['Sąvoka', 'Uždaviniai'], 'Pirminiai skaičiai (Prime numbers)', 'Aprašymas'),
+])
+def test_table_follows_ui_language(client, lang, headers, title, description):
+    actual_headers, rows = _rows(client, lang)
+    assert actual_headers == headers
+    assert _title(rows[1][0]) == title
+    assert '<small>%s</small>' % description in rows[1][0]
 
 
 def test_problem_shows_statement_concept_only(client):
