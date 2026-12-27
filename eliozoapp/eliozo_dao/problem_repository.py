@@ -123,7 +123,7 @@ def getSPARQLProblem(arg, lang):
       OPTIONAL {{ ?problem eliozo:problem_number ?problem_number . }}
       OPTIONAL {{ ?problem eliozo:topic ?topic . ?topic eliozo:topicIdentifier ?topicIdentifier . }}
       OPTIONAL {{ ?problem eliozo:method ?method . ?method eliozo:methodIdentifier ?methodIdentifier . }}
-      OPTIONAL {{ ?problem eliozo:concepts ?concepts . }}
+      OPTIONAL {{ ?problem eliozo:statementConcept ?concepts . }}
       OPTIONAL {{ ?problem eliozo:questionType ?questionType . }}
       OPTIONAL {{ ?problem eliozo:domain ?domain . }}
       OPTIONAL {{ ?problem eliozo:hasVideo ?video . }}

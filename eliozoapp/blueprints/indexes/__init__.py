@@ -235,8 +235,9 @@ def getConcepts():
             current_concept = concept
             # current_problems is stored by reference, so problems of the same
             # concept found on later rows are picked up by the entry below.
-            current_problems = [item['problemID']['value']]
+            current_problems = []
             concept_list.append({
+                'isGroup': item['L2']['value'] == '0',
                 'termLV': item['termLV']['value'],
                 'termEN': item['termEN']['value'],
                 'conceptID': item['conceptID']['value'],
@@ -244,7 +245,8 @@ def getConcepts():
                 'problems': current_problems
             })
 
-        else:
+        # Groups and unused concepts have no problems
+        if 'problemID' in item:
             current_problems.append(item['problemID']['value'])
 
     template_context = {

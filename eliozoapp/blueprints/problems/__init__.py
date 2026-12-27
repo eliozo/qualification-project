@@ -309,7 +309,7 @@ def getProblem():
         metaitems.append({'key': 'topic', 'value': topicIdentifier})
         all_topics.append(topicIdentifier)
     if concepts != 'NA':
-        metaitems.append({'key': 'concepts', 'value': concepts.replace('http://www.dudajevagatve.lv/eliozo#TRM-','')})
+        metaitems.append({'key': 'concepts', 'value': concepts.replace('http://www.dudajevagatve.lv/eliozo#TRM_','')})
     # All the question types of the problem (and of its sub-parts), by their names
     question_type_ids = list(dict.fromkeys(b['questionType']['value'] for b in data['results']['bindings']
                                            if 'questionType' in b)) if first_binding else []
