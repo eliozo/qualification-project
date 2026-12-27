@@ -208,39 +208,41 @@ items:
       - title: {lv: "Dalāmība un pirmskaitļi", en: "Divisibility and primes", lt: "Dalumas ir pirminiai skaičiai"}
         label: onto-concept-divisibility-primes
         query: |
-          # Problems that use both divisibility and prime numbers.
+          # Problems that use both divisibility and prime numbers,
+          # in the statement or in some solution.
           # Documentation: /content/ontology_concepts
           PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
-          SELECT ?problemID
+          SELECT DISTINCT ?problemID
           WHERE {
             ?p eliozo:problemID ?problemID ;
-               eliozo:concepts eliozo:TRM-divisibility, eliozo:TRM-primes .
+               eliozo:statementConcept|(eliozo:problemSolution/eliozo:solutionConcept)
+                 eliozo:TRM_DivisibilityRelation, eliozo:TRM_PrimeNumbers .
           }
           ORDER BY ?problemID
       - title: {lv: "Uzdevumi pēc jēdziena", en: "Problems by concept", lt: "Uždaviniai pagal sąvoką"}
         label: onto-concept-by-term
         query: |
-          # Problems grouped by concept, with the Latvian term as subtitle
+          # Problems grouped by concept of the statement, with the Latvian term as subtitle
           # (for English use eliozo:termEN).
           # Documentation: /content/ontology_concepts
           PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
           SELECT ?problemID (?term AS ?section)
           WHERE {
             ?p eliozo:problemID ?problemID ;
-               eliozo:concepts ?concept .
+               eliozo:statementConcept ?concept .
             ?concept eliozo:termLV ?term .
           }
           ORDER BY ?term ?problemID
-      - title: {lv: "Ieteiktais jēdziens \"Invariant\"", en: "Suggested concept \"Invariant\"", lt: "Pasiūlyta sąvoka „Invariant“"}
+      - title: {lv: "Invariants risinājumā", en: "Invariant in a solution", lt: "Invariantas sprendime"}
         label: onto-concept-suggested-invariant
         query: |
-          # Problems whose machine-suggested concepts include "Invariant".
+          # Problems with a solution that uses an invariant.
           # Documentation: /content/ontology_concepts
           PREFIX eliozo: <http://www.dudajevagatve.lv/eliozo#>
-          SELECT ?problemID
+          SELECT DISTINCT ?problemID
           WHERE {
             ?p eliozo:problemID ?problemID ;
-               eliozo:_hasSolutionConcept "Invariant" .
+               eliozo:problemSolution/eliozo:solutionConcept eliozo:TRM_Invariant .
           }
           ORDER BY ?problemID
 
