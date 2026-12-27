@@ -51,6 +51,43 @@ sprendimuose:
         eliozo:solutionConcept eliozo:TRM_DivisibilityRelation,
                                eliozo:TRM_ModularArithmetic .
 
+### Kurias sąvokas priskirti
+
+Sąvoka yra **sąlygos sąvoka**, jei skaitytojui šis terminas reikalingas suprasti, kas
+duota ir ką reikia rasti arba įrodyti. Tai nustatoma tik pagal sąlygą, dar prieš
+sprendžiant. Sąvoka yra **sprendimo sąvoka**, jei sprendime šis terminas įvardytas arba
+samprotavimas juo remiasi. Tai nustatoma kiekvienam sprendimui atskirai.
+
+* Priskirkite tiksliausią sąvoką: `TRM_QuadraticEquation`, o ne `TRM_EquationConcept`.
+  Bendras sąvokas, pavyzdžiui, `TRM_EquationConcept`, vartokite tik tada, kai netinka jokia
+  tikslesnė.
+* Nepriskirkite sąvokų, kurios paminėtos tik prabėgomis. Pavyzdžiui,
+  `TRM_ArithmeticOperations` tinka uždaviniui apie pačius veiksmus (jų tvarką, skliaustus,
+  ženklus ar galimus rezultatus), o ne kiekvienam uždaviniui, kuriame reikia ką nors
+  apskaičiuoti.
+* Nepridėkite prie sąlygos sąvokos, kurią pastebėjote tik spręsdami, net jei ji naudojama
+  visuose sprendimuose.
+
+Kai kuriuos terminus galima atpažinti iš teksto, nors pats terminas jame neparašytas:
+
+| Tekste sakoma | Sąvoka | Kam priskirti |
+|---|---|---|
+| „išspręskite sveikaisiais skaičiais“, „raskite visus sveikuosius x, y“ | `TRM_DiophantineEquation` | sąlygai |
+| raidės pakeičia skaitmenis | `TRM_Cryptarithm` | sąlygai |
+| „dešimtženklis skaičius“ | `TRM_DigitCount` | sąlygai |
+| „su kuriomis a reikšmėmis lygtis ...“ | `TRM_ParameterConcept` | sąlygai |
+| „raskite didžiausią reikšmę“ | `TRM_MaxMinValue` | sąlygai |
+| „jokie trys taškai nėra vienoje tiesėje“ | `TRM_GeneralPosition` | sąlygai |
+| „kas laimi nepriklausomai nuo priešininko ėjimų“ | `TRM_StrategyConcept` | sąlygai |
+| miestai ir keliai, vieni kitus pažįstantys žmonės | `TRM_GraphConcept` | sprendimui, jei jame naudojamas grafas |
+| kiekvienas su kiekvienu žaidė vieną kartą | `TRM_TournamentGraph` | sprendimui, jei jame naudojamas grafas |
+| „ar tokiais ėjimais galima gauti ...“ | `TRM_Invariant` | sprendimui, jei jame randamas invariantas |
+| „įrodykite, kad yra du su vienodu ...“ | `TRM_PigeonholePrinciple` | sprendimui, jei jame naudojamas šis principas |
+| pavyzdys ir įrodymas, kad geriau neįmanoma | `TRM_OptimumProofStructure` | sprendimui |
+
+Tekstas yra tik užuomina: iš žodžių „raskite didžiausią reikšmę“ neišplaukia, kad sprendime
+naudojama `TRM_UpperLowerBound`; reikia žiūrėti į patį sprendimą.
+
 ### Užklausų šablonai
 
 Čia `?p` yra uždavinys, o `?c` — sąvoka. Norėdami ieškoti vienos konkrečios sąvokos,
@@ -83,7 +120,7 @@ patikrintos po vieną.
 |---|---|---|
 | `eliozo:conceptID` | ID, toks pat kaip viršūnės pavadinimas, su žyma `@en` | `"TRM_PrimeNumbers"@en` |
 | `eliozo:termEN`, `eliozo:termLV`, `eliozo:termLT` | terminas angliškai, latviškai ir lietuviškai | `"Prime numbers"@en`, `"Pirmskaitļi"@lv`, `"Pirminiai skaičiai"@lt` |
-| `eliozo:descEN`, `eliozo:descLV`, `eliozo:descLT` | paaiškinimas trimis kalbomis, gali būti formulių | |
+| `eliozo:descEN`, `eliozo:descLV`, `eliozo:descLT` | apibrėžimas trimis kalbomis, gali būti formulių; grupei — pastaba redaktoriams apie grupės apimtį | |
 | `eliozo:conceptNumber` | vieta sąraše: grupė ir vieta joje | `"2.2"` |
 | `eliozo:sorter_L1`, `eliozo:sorter_L2` | ta pati vieta sveikaisiais skaičiais; grupės `eliozo:sorter_L2` yra 0 | `2`, `2` |
 | `skos:broader` / `skos:narrower` | grupė / jos sąvokos | `eliozo:TRM_DivisibilityStructures` |
@@ -110,6 +147,33 @@ Kiekviena sąvoka priklauso vienai teminei grupei, pavyzdžiui,
 * `skos:broader` reiškia „priklauso šiai grupei“, o ne „yra rūšis“. Pavyzdžiui,
   `TRM_EuclideanAlgorithm` yra grupėje `TRM_DivisibilityStructures`.
 * Artimos reikšmės sąvokas, taip pat ir iš skirtingų grupių, sieja `skos:related`.
+
+### Sąvokos priskyrimas grupei
+
+Grupės aprašymas (`eliozo:descLT` ir kt.) yra **apimties pastaba** metaduomenų
+redaktoriams: ką į grupę įtraukti, ko neįtraukti ir kuriai grupei neįtrauktos sąvokos
+priklauso. Lankytojai [sąvokų](/concepts) puslapyje mato tik grupės pavadinimą, todėl jis
+turi būti suprantamas be pastabos.
+
+* Grupę rinkitės pagal tai, **ką terminas reiškia**, o ne pagal uždavinius, kuriuose jis
+  vartojamas. Lyginumas yra grupėje `TRM_DivisibilityStructures`, net jei jis daugiausia
+  naudojamas invariantuose.
+* Sąvoka priklauso lygiai vienai grupei. Jei tinka dvi grupės, vadovaukitės jų apimties
+  pastabomis ir susiekite sąvoką su giminingomis ryšiu `skos:related` (stulpelis
+  `SeeAlso`).
+* Bendra sąvoka ir jos atskiri atvejai gali būti skirtingose grupėse: `TRM_Triangle` yra
+  grupėje `TRM_GeometryBasics`, o `TRM_SpecialTriangles` — grupėje `TRM_GeometryShapes`;
+  `TRM_Coloring` yra grupėje `TRM_DiscreteStructures`, o `TRM_GraphColoringConcept` —
+  grupėje `TRM_Graphs`.
+* Jei nauja sąvoka keičia grupės ribas, pataisykite apimties pastabą visomis trimis
+  kalbomis.
+
+### Kaip rašyti aprašymą
+
+Sąvokų sąrašas yra nedidelis žodynas. Aprašymas apibrėžia terminą; jame gali būti ir
+pagrindinė savybė, formulė ar trumpas pavyzdys. Nerašykite, kuo terminas naudingas, kaip
+dažnai jis pasitaiko olimpiadose ar kurioje klasėje jo mokoma. Anglų ir lietuvių tekstų
+šaltinis yra latviškas tekstas.
 
 ### Sritis
 

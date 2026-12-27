@@ -79,6 +79,14 @@ def test_concepts_by_group(client):
     assert _sections(client, 'lv')[0][1] == 'Dalāmība (Divisibility)'
 
 
+def test_group_scope_note_is_not_shown(client):
+    with client.session_transaction() as s:
+        s['lang'] = 'lv'
+    html = client.get('/concepts').get_data(as_text=True)
+    assert 'Par kopām' not in html      # the scope note of the group
+    assert 'Apraksts' in html           # the definition of a concept
+
+
 def test_concepts_by_letter(client):
     url = '/concepts?order=alphabet'
     assert _sections(client, 'en', url) == [('G', 'G', ['GCD']), ('P', 'P', ['Prime numbers'])]

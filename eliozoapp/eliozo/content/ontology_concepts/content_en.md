@@ -50,6 +50,42 @@ divisibility are in the statement; congruences appear only in the solutions:
         eliozo:solutionConcept eliozo:TRM_DivisibilityRelation,
                                eliozo:TRM_ModularArithmetic .
 
+### Which concepts to assign
+
+A concept is a **statement concept** if a reader needs the term to understand what is
+given and what is asked. Decide this from the statement alone, before solving. It is a
+**solution concept** if this solution names the term or its argument relies on it. Decide
+this for every solution separately.
+
+* Assign the most precise concept: `TRM_QuadraticEquation` rather than
+  `TRM_EquationConcept`. Use general concepts such as `TRM_EquationConcept` only when no
+  more precise one fits.
+* Do not assign concepts that are mentioned only in passing. For example,
+  `TRM_ArithmeticOperations` fits a problem about the operations themselves (their order,
+  brackets, signs or possible results), not every problem with a calculation.
+* Do not add to the statement a concept that you noticed only while solving, even if every
+  solution uses it.
+
+Some terms are recognised by the wording, although the term itself is not written there:
+
+| The text says | Concept | Assign to |
+|---|---|---|
+| "solve in integers", "find all integers x, y" | `TRM_DiophantineEquation` | statement |
+| letters stand for digits | `TRM_Cryptarithm` | statement |
+| "a ten-digit number" | `TRM_DigitCount` | statement |
+| "for which values of a does the equation ..." | `TRM_ParameterConcept` | statement |
+| "find the largest value" | `TRM_MaxMinValue` | statement |
+| "no three points lie on one line" | `TRM_GeneralPosition` | statement |
+| "who wins, regardless of the opponent's moves" | `TRM_StrategyConcept` | statement |
+| cities and roads, people who know each other | `TRM_GraphConcept` | solution, if it uses a graph |
+| everyone has played everyone once | `TRM_TournamentGraph` | solution, if it uses a graph |
+| "can one obtain ... by such moves" | `TRM_Invariant` | solution, if it finds an invariant |
+| "prove that there are two with the same ..." | `TRM_PigeonholePrinciple` | solution, if it uses the principle |
+| an example and a proof that nothing better is possible | `TRM_OptimumProofStructure` | solution |
+
+The wording is only a hint: "find the largest value" does not mean that the solution uses
+`TRM_UpperLowerBound`; look at the solution itself.
+
 ### Patterns for queries
 
 Here `?p` is a problem and `?c` is a concept. To look for one particular concept, write
@@ -82,7 +118,7 @@ model and have not been reviewed one by one.
 |---|---|---|
 | `eliozo:conceptID` | ID, the same as the node name, tagged `@en` | `"TRM_PrimeNumbers"@en` |
 | `eliozo:termEN`, `eliozo:termLV`, `eliozo:termLT` | the term in English, Latvian and Lithuanian | `"Prime numbers"@en`, `"Pirmskaitļi"@lv`, `"Pirminiai skaičiai"@lt` |
-| `eliozo:descEN`, `eliozo:descLV`, `eliozo:descLT` | explanation in the three languages, may contain formulas | |
+| `eliozo:descEN`, `eliozo:descLV`, `eliozo:descLT` | definition in the three languages, may contain formulas; for a group, its scope note for editors | |
 | `eliozo:conceptNumber` | position in the list: the group and the place in it | `"2.2"` |
 | `eliozo:sorter_L1`, `eliozo:sorter_L2` | the same position as integers; `eliozo:sorter_L2` is 0 for a group | `2`, `2` |
 | `skos:broader` / `skos:narrower` | the group / its concepts | `eliozo:TRM_DivisibilityStructures` |
@@ -110,6 +146,31 @@ Every concept belongs to one thematic group, such as `TRM_DivisibilityStructures
   `TRM_EuclideanAlgorithm` is in the group `TRM_DivisibilityStructures`.
 * Concepts that are close in meaning, also from different groups, are linked by
   `skos:related`.
+
+### Placing a concept in a group
+
+The description of a group (`eliozo:descEN` etc.) is a **scope note** for editors of the
+metadata: what to include in the group, what to exclude and which group the excluded
+concepts belong to. Visitors see only the title of the group on the [concepts](/concepts)
+page, so the title must be clear without the note.
+
+* Choose the group by **what the term means**, not by the problems in which it is used.
+  Parity is in `TRM_DivisibilityStructures`, even if it is mostly used in invariants.
+* A concept belongs to exactly one group. If two groups fit, follow their scope notes and
+  link the concept with related ones by `skos:related` (column `SeeAlso`).
+* A general notion and its special cases may be in different groups: `TRM_Triangle` is in
+  `TRM_GeometryBasics`, but `TRM_SpecialTriangles` is in `TRM_GeometryShapes`;
+  `TRM_Coloring` is in `TRM_DiscreteStructures`, but `TRM_GraphColoringConcept` is in
+  `TRM_Graphs`.
+* When a new concept changes the limits of a group, update the scope note in all three
+  languages.
+
+### Writing a description
+
+The list of concepts is a small dictionary. A description defines the term; it may add a
+basic property, a formula or a short example. Do not write why the term is useful, how
+often it occurs in olympiads or in which grade it is taught. The Latvian text is the
+source for the English and Lithuanian ones.
 
 ### Domain
 

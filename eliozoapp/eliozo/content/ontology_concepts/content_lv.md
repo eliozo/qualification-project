@@ -51,6 +51,42 @@ atrisinājumos:
         eliozo:solutionConcept eliozo:TRM_DivisibilityRelation,
                                eliozo:TRM_ModularArithmetic .
 
+### Kurus jēdzienus piešķirt
+
+Jēdziens ir **formulējuma jēdziens**, ja lasītājam šis termins ir vajadzīgs, lai saprastu,
+kas ir dots un kas jāatrod vai jāpierāda. To nosaka tikai pēc formulējuma, pirms
+risināšanas. Jēdziens ir **atrisinājuma jēdziens**, ja atrisinājumā šis termins ir nosaukts
+vai spriedums uz to balstās. To nosaka katram atrisinājumam atsevišķi.
+
+* Piešķiriet visprecīzāko jēdzienu: `TRM_QuadraticEquation`, nevis `TRM_EquationConcept`.
+  Vispārīgus jēdzienus, piemēram, `TRM_EquationConcept`, lietojiet tikai tad, ja neder
+  neviens precīzāks.
+* Nepiešķiriet jēdzienus, kas pieminēti tikai garāmejot. Piemēram,
+  `TRM_ArithmeticOperations` der uzdevumam par pašām darbībām (to secību, iekavām, zīmēm
+  vai iespējamajiem rezultātiem), nevis katram uzdevumam, kurā kaut kas jāaprēķina.
+* Nepievienojiet formulējumam jēdzienu, ko pamanījāt tikai risinot, pat ja to izmanto visi
+  atrisinājumi.
+
+Dažus terminus var atpazīt pēc teksta, kaut arī pats termins tajā nav rakstīts:
+
+| Tekstā teikts | Jēdziens | Kam piešķirt |
+|---|---|---|
+| "atrisināt veselos skaitļos", "atrast visus veselos x, y" | `TRM_DiophantineEquation` | formulējumam |
+| burti aizstāj ciparus | `TRM_Cryptarithm` | formulējumam |
+| "desmitciparu skaitlis" | `TRM_DigitCount` | formulējumam |
+| "kurām a vērtībām vienādojumam ..." | `TRM_ParameterConcept` | formulējumam |
+| "atrast lielāko vērtību" | `TRM_MaxMinValue` | formulējumam |
+| "nekādi trīs punkti neatrodas uz vienas taisnes" | `TRM_GeneralPosition` | formulējumam |
+| "kurš uzvar neatkarīgi no pretinieka gājieniem" | `TRM_StrategyConcept` | formulējumam |
+| pilsētas un ceļi, cilvēki, kas cits citu pazīst | `TRM_GraphConcept` | atrisinājumam, ja tajā izmanto grafu |
+| katrs ar katru spēlējis vienu reizi | `TRM_TournamentGraph` | atrisinājumam, ja tajā izmanto grafu |
+| "vai ar šādiem gājieniem var iegūt ..." | `TRM_Invariant` | atrisinājumam, ja tajā atrod invariantu |
+| "pierādīt, ka ir divi ar vienādu ..." | `TRM_PigeonholePrinciple` | atrisinājumam, ja tajā izmanto šo principu |
+| piemērs un pierādījums, ka labāk nav iespējams | `TRM_OptimumProofStructure` | atrisinājumam |
+
+Teksts ir tikai norāde: no vārdiem "atrast lielāko vērtību" neizriet, ka atrisinājumā
+izmanto `TRM_UpperLowerBound`; jāskatās pats atrisinājums.
+
 ### Vaicājumu šabloni
 
 Šeit `?p` ir uzdevums un `?c` ir jēdziens. Lai meklētu vienu konkrētu jēdzienu, `?c`
@@ -83,7 +119,7 @@ valodas modelis, un tie nav pārbaudīti pa vienam.
 |---|---|---|
 | `eliozo:conceptID` | ID, tāds pats kā virsotnes nosaukums, ar birku `@en` | `"TRM_PrimeNumbers"@en` |
 | `eliozo:termEN`, `eliozo:termLV`, `eliozo:termLT` | termins angliski, latviski un lietuviski | `"Prime numbers"@en`, `"Pirmskaitļi"@lv`, `"Pirminiai skaičiai"@lt` |
-| `eliozo:descEN`, `eliozo:descLV`, `eliozo:descLT` | skaidrojums trijās valodās, var saturēt formulas | |
+| `eliozo:descEN`, `eliozo:descLV`, `eliozo:descLT` | definīcija trijās valodās, var saturēt formulas; grupai — piezīme redaktoriem par grupas tvērumu | |
 | `eliozo:conceptNumber` | vieta sarakstā: grupa un vieta tajā | `"2.2"` |
 | `eliozo:sorter_L1`, `eliozo:sorter_L2` | tā pati vieta veselos skaitļos; grupai `eliozo:sorter_L2` ir 0 | `2`, `2` |
 | `skos:broader` / `skos:narrower` | grupa / tās jēdzieni | `eliozo:TRM_DivisibilityStructures` |
@@ -110,6 +146,30 @@ vai `TRM_Graphs`. Līmeņi ir tieši divi.
 * `skos:broader` nozīmē "pieder šai grupai", nevis "ir paveids". Piemēram,
   `TRM_EuclideanAlgorithm` ir grupā `TRM_DivisibilityStructures`.
 * Pēc nozīmes tuvus jēdzienus, arī no dažādām grupām, saista `skos:related`.
+
+### Jēdziena ievietošana grupā
+
+Grupas apraksts (`eliozo:descLV` u.c.) ir **tvēruma piezīme** metadatu redaktoriem: ko
+grupā iekļaut, ko neiekļaut un kurai grupai neiekļautie jēdzieni pieder. Apmeklētāji
+[jēdzienu](/concepts) lapā redz tikai grupas nosaukumu, tāpēc tam jābūt saprotamam bez
+piezīmes.
+
+* Grupu izvēlieties pēc tā, **ko termins nozīmē**, nevis pēc uzdevumiem, kuros to lieto.
+  Paritāte ir grupā `TRM_DivisibilityStructures`, pat ja to visvairāk izmanto invariantos.
+* Jēdziens pieder tieši vienai grupai. Ja der divas grupas, vadieties pēc to tvēruma
+  piezīmēm un saistiet jēdzienu ar radniecīgajiem ar `skos:related` (kolonna `SeeAlso`).
+* Vispārīgs jēdziens un tā speciālgadījumi var būt dažādās grupās: `TRM_Triangle` ir grupā
+  `TRM_GeometryBasics`, bet `TRM_SpecialTriangles` — grupā `TRM_GeometryShapes`;
+  `TRM_Coloring` ir grupā `TRM_DiscreteStructures`, bet `TRM_GraphColoringConcept` — grupā
+  `TRM_Graphs`.
+* Ja jauns jēdziens maina grupas robežas, izlabojiet tvēruma piezīmi visās trijās valodās.
+
+### Kā rakstīt aprakstu
+
+Jēdzienu saraksts ir neliela vārdnīca. Apraksts definē terminu; tajā var būt arī kāda
+pamatīpašība, formula vai īss piemērs. Nerakstiet, kāpēc termins ir noderīgs, cik bieži tas
+sastopams olimpiādēs vai kurā klasē to māca. Angļu un lietuviešu tekstu avots ir latviešu
+teksts.
 
 ### Nozare
 

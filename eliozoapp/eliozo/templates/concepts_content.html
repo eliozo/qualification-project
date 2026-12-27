@@ -53,7 +53,7 @@
             <div class="panel-heading concept-heading" data-toggle="collapse" data-parent="#concepts-accordion"
                 data-target="#section-{{ loop.index }}">
                 <h3 class="problem">{{ concept_title(section) }}</h3>
-                {% if section.description %}<small>{{ section.description | safe }}</small>{% endif %}
+                {# The description of a group is a scope note for metadata editors, so it is not shown #}
             </div>
             <div id="section-{{ loop.index }}" class="panel-collapse collapse">
                 <div class="panel-body">
