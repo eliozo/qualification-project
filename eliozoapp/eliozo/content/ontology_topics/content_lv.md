@@ -27,10 +27,10 @@ matemātiski ir šis uzdevums?* Skatīt arī [ontoloģijas pārskatu](/ontology)
 šauriem tematiem, piemēram, `ChineseRemainderTheorem`.
 
 Krātuvē ir arī otrs, atsevišķs tematu koks, kas importēts no
-[problems.ru](https://problems.ru): arī tā virsotnes ir `eliozo:Topic`, taču tām ir
-`eliozo:topicTitle` un `skos:topicUrl`, nevis `eliozo:topicNumber`, un uz tām
+[problems.ru](https://problems.ru): tā virsotnes ir `eliozo:TopicProblemsRu`, tām ir
+`eliozo:topicTitle`, `eliozo:topicLink` un `eliozo:problemsRuNumber`, un uz tām
 neattiecas neviens uzdevums. Lai paturētu tikai galveno koku, pievienojiet šablonam
-`eliozo:topicNumber ?n`.
+`?t a eliozo:Topic`.
 
 ## Piemēri
 

@@ -26,6 +26,7 @@ ONTOLOGY_SUBPAGES = [
     'ontology_methods',
     'ontology_genres',
     'ontology_question_types',
+    'ontology_response_types',
     'ontology_concepts',
     'ontology_olympiads',
     'ontology_models',

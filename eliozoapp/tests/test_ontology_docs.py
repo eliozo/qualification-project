@@ -54,7 +54,7 @@ def _set_lang(client, lang):
 def test_all_metadata_types_are_documented():
     assert DOCS == ['about_advanced_search', 'about_project', 'ontology', 'ontology_concepts', 'ontology_genres', 'ontology_hint_types',
                     'ontology_hints', 'ontology_methods', 'ontology_models', 'ontology_olympiads',
-                    'ontology_question_types', 'ontology_topics']
+                    'ontology_question_types', 'ontology_response_types', 'ontology_topics']
 
 
 def _math_problems(text):

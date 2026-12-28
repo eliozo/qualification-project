@@ -26,6 +26,6 @@ Katram norādes tipam ir nosaukums un apraksts latviski un angliski, un daudziem
 atsauce `Suggests` uz [metodēm](/content/ontology_methods), pie kurām tas ved;
 piemēram, `LookForInvariant` iesaka `MTH_Invariant`, `DrawPicture` iesaka
 `MTH_InterpretationGeometric`, bet `ExampleAndBound` ir parastā atrisinājuma
-struktūra [jautājumam](/content/ontology_question_types) `FindOptimal`.
+struktūra [jautājumam](/content/ontology_question_types) `QTY_FindOptimal`.
 
 Saraksts tiek uzturēts Eliozo metadatu izklājlapas cilnē "hintTypes".

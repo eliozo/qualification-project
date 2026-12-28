@@ -24,11 +24,14 @@ Ap 135 modeļu, kuru ID sākas ar `MDL_`, piemēram:
 | `MDL_PairingStrategyInGames` | pārošanas stratēģija spēlēs |
 
 Katram modelim ir nosaukums latviski un angliski, apraksts latviski, nozare (`Alg`,
-`Comb`, `Geom`, `NT`), jēdzienu grupa, klašu līmenis un atsauces:
+`Comb`, `Geom`, `NT`), modeļu grupa, klašu līmenis un atsauces:
 
 * `MethodRef`: [metode](/content/ontology_methods), ko modelim parasti lieto,
   piem., `MTH_InterpretationAlgebraic`;
 * `TopicRefs`: saistītie [temati](/content/ontology_topics);
 * `ConceptRefs`: [jēdzieni](/content/ontology_concepts), no kuriem modelis veidots.
+
+Modeļi veido vienlīmeņa sarakstu. `ModelGroup` (piem., `Graphs`) tos tikai sagrupē
+ērtākai pārlūkošanai; tas ir teksts, nevis virsotne kokā, un nav atkarīgs no nozares.
 
 Saraksts tiek uzturēts Eliozo metadatu izklājlapas cilnē "models".

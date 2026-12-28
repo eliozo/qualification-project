@@ -54,6 +54,7 @@ klasificēšanas procedūrām. Katram klasifikatoram ir sava lapa šīs izvēlne
 | [Metodes](/content/ontology_methods) | atrisinājuma spriedumu šablons | `eliozo:method` | `eliozo:Method` virsotnes | [pēc metodes](/methods) |
 | [Žanri un nozares](/content/ontology_genres) | viena no 4 nozarēm; uzdevuma (virspusējs) konteksts | `eliozo:domain`, `eliozo:subdomain` | teksts; `eliozo:Domain` virsotnes | [pēc žanra](/genres) |
 | [Jautājumu tipi](/content/ontology_question_types) | jautājuma tips un atrisinājuma sagaidāmā struktūra | `eliozo:questionType` | teksts | [Filtri](/filter) |
+| [Atbilžu tipi](/content/ontology_response_types) | kādā veidā iesniedz atbildi (skaitlis, izvēle, pilns atrisinājums) | `eliozo:responseFormat` | teksts | |
 | [Jēdzieni](/content/ontology_concepts) | jēdzieni uzdevuma formulējumā vai atrisinājumos | `eliozo:statementConcept`; `eliozo:solutionConcept` atrisinājumiem | `eliozo:Concept` virsotnes | [pēc jēdziena](/concepts) |
 | [Olimpiādes](/content/ontology_olympiads) | olimpiāde vai cits avots | `eliozo:olympiad` | teksts | [Olimpiādes](/olympiads) |
 | [Modeļi](/content/ontology_models) | "nesošā" matemātiskā struktūra atrisinājumā | *plānots* | | |

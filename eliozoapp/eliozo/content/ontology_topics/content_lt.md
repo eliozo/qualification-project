@@ -27,10 +27,10 @@ ir `NumTheory` (4). Uždaviniams žymės priskiriamos bet kuriame lygyje — nuo
 `NumTheory` iki siaurų temų, pavyzdžiui, `ChineseRemainderTheorem`.
 
 Saugykloje yra ir antras, atskiras temų medis, importuotas iš
-[problems.ru](https://problems.ru): jo viršūnės taip pat yra `eliozo:Topic`, bet turi
-`eliozo:topicTitle` ir `skos:topicUrl` vietoj `eliozo:topicNumber`, ir į jas nenurodo
+[problems.ru](https://problems.ru): jo viršūnės yra `eliozo:TopicProblemsRu`, turi
+`eliozo:topicTitle`, `eliozo:topicLink` ir `eliozo:problemsRuNumber`, ir į jas nenurodo
 nė vienas uždavinys. Norėdami palikti tik pagrindinį medį, pridėkite prie šablono
-`eliozo:topicNumber ?n`.
+`?t a eliozo:Topic`.
 
 ## Pavyzdžiai
 

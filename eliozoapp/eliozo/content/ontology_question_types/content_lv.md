@@ -6,23 +6,22 @@ citu nav; "atrast lielāko" prasa piemēru *un* novērtējumu. Jautājuma tipu n
 šīm **nepieciešamajām daļām**, nevis pēc formulējuma vārdiem vai precīzas kvantoru
 secības. Skatīt arī [ontoloģijas pārskatu](/ontology).
 
-**Atbildes formāts** ir atsevišķa ass: tas pasaka, kādā veidā atbilde jāiesniedz un kas
-tiek vērtēts (pilns atrisinājums, tikai skaitlis, izvēle no variantiem).
+Tas, kādā veidā atbilde jāiesniedz (pilns atrisinājums, tikai skaitlis, izvēle no
+variantiem), nav jautājuma tips; to apraksta [atbildes tips](/content/ontology_response_types).
 
 | | |
 |---|---|
 | Klase | `eliozo:Question` |
 | Uzdevuma īpašība | `eliozo:questionType`, vērtība ir ID kā **teksts**, piem., `"QTY_FindAll"` |
-| Otrais tips (reti) | `eliozo:questionTypeSecondary`, tāda paša veida vērtība |
-| Atbildes formāts | `eliozo:responseFormat`, vērtība ir ID kā **teksts**, piem., `"RSP_AnswerNumeric"` |
-| Apjoms | 14 jautājumu tipi (4 grupas, 10 apakštipi) un 10 atbildes formāti (2 grupas, 8 apakštipi) |
-| Vārdnīca | `questionTypes2.csv` |
+| Apjoms | 14 jautājumu tipi divos līmeņos (4 grupas, 10 apakštipi) |
+| Vārdnīca | `skos-questionTypes.csv` |
 | Pārlūkot | [Filtri](/filter) (pēc jautājuma tipa) |
 
 ## Jautājumu tipi
 
 Katram tipam ir formāls nosaukums, viens kanoniskais jautājums un saraksts ar citiem
-tipiskiem formulējumiem (vārdnīcas slejas `QuestionLv` un `OtherQuestionsLv`).
+tipiskiem formulējumiem (īpašības `eliozo:questionCanonical` un
+`eliozo:questionOtherForms`).
 
 | ID | Vecākais | Nosaukums | Kanoniskais jautājums | Nepieciešamās daļas |
 |---|---|---|---|---|
@@ -41,10 +40,19 @@ tipiskiem formulējumiem (vārdnīcas slejas `QuestionLv` un `OtherQuestionsLv`)
 | `QTY_DecideUniversal` | `QTY_Decide` | Noskaidrot vispārīgu apgalvojumu | Vai vienmēr …? | jā vai nē; ja jā — vispārīgs pierādījums; ja nē — pretpiemērs |
 | `QTY_DecideWinner` | `QTY_Decide` | Noskaidrot uzvarētāju | Kurš uzvar, pareizi spēlējot? | uzvarētājs; stratēģija; pierādījums, ka tā atbild uz katru pretinieka gājienu |
 
-Jautājuma tipa virsotnei ir `eliozo:questionID`, `eliozo:questionName` (latviski),
-`eliozo:questionDescription`, `eliozo:questionNumber` (`"1.1"`), `eliozo:sorter_L1`,
-`eliozo:sorter_L2` un `skos:broader`. Vārdnīcas jaunās slejas (kanoniskais jautājums,
-citi formulējumi, nepieciešamās daļas) īpašībām vēl jāpiesaista.
+Jautājuma tipa virsotnei ir šādas īpašības; teksti ir latviski un angliski.
+
+| Īpašība | Vērtība |
+|---|---|
+| `eliozo:questionID`, `skos:prefLabel` | ID, piem., `"QTY_FindAll"` |
+| `eliozo:questionName` | nosaukums |
+| `eliozo:questionCanonical` | kanoniskais jautājums |
+| `eliozo:questionOtherForms` | citi tipiski formulējumi (tikai apakštipiem un dažām grupām) |
+| `eliozo:questionRequiredParts` | atrisinājuma nepieciešamās daļas |
+| `eliozo:questionDescription` | apraksts: kad tipu lietot |
+| `eliozo:questionNumber`, `eliozo:sorter_L1`, `eliozo:sorter_L2` | numurs (`"1.1"`) un kārtošanas atslēgas |
+| `skos:broader`, `skos:narrower` | grupa un tās apakštipi |
+| `skos:related` | radniecīgi tipi |
 
 ## Kā izvēlēties tipu
 
@@ -88,8 +96,13 @@ neviens apakštips neder.
 ## Kombinēti tipi
 
 Parasti jautājumam ir **viens** tips. Izņēmuma gadījumos, kad vienā jautājumā ir divu
-tipu nepieciešamās daļas, pievieno otro tipu (`eliozo:questionTypeSecondary`). Vairāk par
-diviem tipiem nelieto. Galvenais tips ir tas, kas nosaka atrisinājuma kopējo uzbūvi.
+tipu nepieciešamās daļas, pievieno otro tipu. Vairāk par diviem tipiem nelieto. Galvenais
+tips ir tas, kas nosaka atrisinājuma kopējo uzbūvi; metadatos to raksta pirmo:
+
+    * questionType:QTY_FindOptimal,QTY_ConstructProcedure
+
+RDF krātuvē abi tipi ir vienas un tās pašas īpašības `eliozo:questionType` vērtības, un
+secība tajā nesaglabājas.
 
 | Formulējums | Galvenais tips | Otrais tips | Paskaidrojums |
 |---|---|---|---|
@@ -130,43 +143,14 @@ Tipiskās kļūdas šajā tipā:
 - nosaukts uzvarētājs, bet nav pamatots, ka stratēģijā paredzētais gājiens vienmēr ir
   iespējams.
 
-## Atbildes formāti
+## Jautājuma tips testu uzdevumiem
 
-Atbildes formāts nav jautājuma tips: to pašu jautājumu var uzdot dažādos formātos.
-Uzdevums konkursā Ķengurs var būt `QTY_FindValue` ar formātu `RSP_AnswerChoice`; tas
-pats uzdevums olimpiādē būtu `QTY_FindValue` ar formātu `RSP_SolutionFull`. Tāpēc arī
-testu uzdevumiem piešķir jautājuma tipu: tas pasaka, kas būtu jāpamato, ja uzdevumu
-uzdotu ar pilnu atrisinājumu.
-
-Formātu parasti nosaka sacensības un kārta, tāpēc to var mantot no uzdevuma avota un
-norādīt atsevišķi tikai tad, ja tas atšķiras. Ja formāts nav norādīts, pieņem
-`RSP_SolutionFull`.
-
-| ID | Vecākais | Nosaukums | Kanoniskā norāde | Kas jāiesniedz |
-|---|---|---|---|---|
-| `RSP_SolutionFull` | `RSP_Solution` | Pilns rakstisks atrisinājums | Uzraksti pilnu atrisinājumu. | atbilde un visas jautājuma tipa prasītās daļas |
-| `RSP_SolutionBrief` | `RSP_Solution` | Atbilde ar īsu pamatojumu | Ieraksti atbildi un īsi to pamato. | atbilde un viens vai daži teikumi ar galveno ideju |
-| `RSP_AnswerNumeric` | `RSP_Answer` | Skaitliska atbilde | Ieraksti atbildi kā skaitli. | viens skaitlis noteiktā pierakstā |
-| `RSP_AnswerOpen` | `RSP_Answer` | Īsa brīva atbilde | Ieraksti atbildi. | izteiksme, kopa, vārds vai piemērs |
-| `RSP_AnswerChoice` | `RSP_Answer` | Viena izvēle no vairākām | Izvēlies pareizo atbildi. | viens no piedāvātajiem variantiem |
-| `RSP_AnswerMultiSelect` | `RSP_Answer` | Vairākas izvēles | Atzīmē visus pareizos apgalvojumus. | visi pareizie varianti |
-| `RSP_AnswerYesNo` | `RSP_Answer` | Jā vai nē | Atbildi ar jā vai nē. | viena no divām atbildēm |
-
-Formāts `RSP_SolutionBrief` ir starpposms starp testu un pilnu atrisinājumu: īss
-paskaidrojums attur no minēšanas, un to var vērtēt automātiski. 
-
-## Vecās vērtības
-
-| Vecā vērtība | Jaunā vērtība |
-|---|---|
-| `Find`, `FindAll`, `FindOptimal` | `QTY_Find`, `QTY_FindAll`, `QTY_FindOptimal` |
-| `FindValue`, `FindCount` | `QTY_FindValue` |
-| `FindExample` | `QTY_ConstructExample` |
-| `Algorithm` | `QTY_ConstructProcedure` |
-| `Prove`, `ProveExistence`, `ProveUniversal` | `QTY_Prove`, `QTY_ProveExistence`, `QTY_ProveUniversal` |
-| `Decide`, `DecideExistence`, `DecideUniversal`, `DecideWinner` | `QTY_Decide`, `QTY_DecideExistence`, `QTY_DecideUniversal`, `QTY_DecideWinner` |
-| `ProveDisprove` | `QTY_Decide` (aptuveni; ieteicams precizēt līdz apakštipam) |
-| `ShortAnswer` | atbildes formāts `RSP_Answer` vai tā apakštips; jautājuma tips jāpiešķir no jauna |
+Jautājuma tips nav atkarīgs no tā, kā iesniedz atbildi. Konkursa Ķengurs uzdevums var būt
+`QTY_FindValue` ar atbildes izvēli no variantiem; tas pats uzdevums olimpiādē būtu
+`QTY_FindValue` ar pilnu atrisinājumu. Tāpēc jautājuma tipu piešķir arī testu uzdevumiem:
+tas pasaka, kas būtu jāpamato, ja uzdevumu uzdotu ar pilnu atrisinājumu. Kā norādīt
+atbildes veidu, pašu atbildi un mērvienību, aprakstīts lapā
+[Atbilžu tipi](/content/ontology_response_types).
 
 ## Piemēri
 

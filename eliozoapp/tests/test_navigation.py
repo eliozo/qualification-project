@@ -40,7 +40,8 @@ def test_ontology_menu_lists_the_intro_and_its_siblings(client):
     links = _links(menu)
     assert links[0] == ('/ontology', 'Ievads ontoloģijā')
     assert ('/content/ontology_question_types', 'Jautājumu tipi') in links
-    assert len(links) == 10
+    assert ('/content/ontology_response_types', 'Atbilžu tipi') in links
+    assert len(links) == 11
     assert re.search(r'<ul class="nav-submenu-list"[^>]*\bhidden\b', menu)   # folded elsewhere
 
 

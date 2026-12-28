@@ -26,11 +26,14 @@ About 135 models, with IDs that start with `MDL_`, for example:
 | `MDL_PairingStrategyInGames` | pairing strategy in games |
 
 Every model has a Latvian and an English title, a Latvian description, a domain
-(`Alg`, `Comb`, `Geom`, `NT`), a concept group, a grade level and references:
+(`Alg`, `Comb`, `Geom`, `NT`), a model group, a grade level and references:
 
 * `MethodRef`: the [method](/content/ontology_methods) usually applied to the model,
   e.g. `MTH_InterpretationAlgebraic`;
 * `TopicRefs`: related [topics](/content/ontology_topics);
 * `ConceptRefs`: the [concepts](/content/ontology_concepts) the model is built from.
+
+The models are a flat list. `ModelGroup` (e.g. `Graphs`) only groups them for easier
+navigation; it is plain text, not a parent node, and does not depend on the domain.
 
 The list is kept in the "models" tab of the Eliozo metadata spreadsheet.

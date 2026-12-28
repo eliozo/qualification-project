@@ -27,9 +27,9 @@ The four top-level topics are `Algebra` (1), `Combinatorics` (2), `Geometry` (3)
 narrow topics such as `ChineseRemainderTheorem`.
 
 The store also holds a second, separate topic tree imported from
-[problems.ru](https://problems.ru): its nodes are `eliozo:Topic` as well, but have
-`eliozo:topicTitle` and `skos:topicUrl` instead of `eliozo:topicNumber`, and no problems
-point to them. Add `eliozo:topicNumber ?n` to a pattern to keep only the main tree.
+[problems.ru](https://problems.ru): its nodes are `eliozo:TopicProblemsRu`, have
+`eliozo:topicTitle`, `eliozo:topicLink` and `eliozo:problemsRuNumber`, and no problems
+point to them. Use `?t a eliozo:Topic` in a pattern to keep only the main tree.
 
 ## Examples
 
