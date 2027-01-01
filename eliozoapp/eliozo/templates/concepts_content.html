@@ -14,7 +14,7 @@
             <th>{% trans %}Problems{% endtrans %}</th>
         </tr>
         {% for concept in concepts %}
-        <tr class="{{ loop.cycle('odd', 'even') }}">
+        <tr class="{{ loop.cycle('odd', 'even') }}" id="{{ concept.conceptID }}">
             <td>{{ concept_title(concept) }}
                 {% if concept.description %}<br /><small>{{ concept.description | safe }}</small>{% endif %}
             </td>
@@ -66,13 +66,18 @@
     <script>
         // The open section is kept in the URL fragment (#TRM_Graphs, #K), so that it is
         // still open after returning from a problem and its address can be copied.
+        // The fragment can also be a concept (#TRM_DigitSum), as in the links between concepts;
+        // then the section containing it is opened.
         function openSectionFromUrl() {
-            const section = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-            if (!section || !section.matches('#concepts-accordion > .panel')) return;
+            const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+            const section = target && target.closest('#concepts-accordion > .panel');
+            if (!section) return;
             document.querySelectorAll('#concepts-accordion .panel-collapse').forEach(panel => {
                 panel.classList.toggle('in', panel.parentNode === section);
                 panel.style.height = '';    // left over by the Bootstrap animation
             });
+            // The browser cannot scroll to a concept while its section is closed
+            target.scrollIntoView();
         }
         openSectionFromUrl();
         window.addEventListener('hashchange', openSectionFromUrl);

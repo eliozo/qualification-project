@@ -1,5 +1,6 @@
 import json
-from flask import Blueprint, render_template, request, session
+import re
+from flask import Blueprint, render_template, request, session, url_for
 from flask_babel import gettext
 from markupsafe import escape
 from eliozo.webmd_utils import fix_image_links, mathBeautify
@@ -240,6 +241,22 @@ def firstLetter(title):
     return next((char for char in title.upper() if char.isalpha()), '#')
 
 
+def linkConcepts(html, concepts, group_page=''):
+    """Replace concept IDs (TRM_DigitSum) in a description by links titled in the UI language.
+
+    The links lead to the anchors of /concepts. ``group_page`` is the page that has the
+    anchors of groups, if it is not the current one. Unknown IDs are left as they are.
+    """
+    def link(match):
+        concept = concepts.get(match.group(0))
+        if concept is None:
+            return match.group(0)
+        page = group_page if concept['isGroup'] else ''
+        return '<a href="%s#%s">%s</a>' % (escape(page), concept['conceptID'], concept['term'])
+
+    return re.sub(r'\bTRM_\w+', link, html)
+
+
 @indexes_bp.route('/concepts', methods=['GET','POST'])
 def getConcepts():
     """All concepts as an accordion: by group (default) or, with ?order=alphabet, by first letter.
@@ -293,9 +310,16 @@ def getConcepts():
         if 'problemID' in item:
             current_problems.append(item['problemID']['value'])
 
+    order = 'alphabet' if request.args.get('order') == 'alphabet' else 'group'
+
+    # The alphabetical list has no groups, so links to them lead to the list by group
+    group_page = url_for('indexes.getConcepts', solutions=1 if show_solutions else None) if order == 'alphabet' else ''
+    concepts_by_id = {concept['conceptID']: concept for concept in concept_list}
+    for concept in concept_list:
+        concept['description'] = linkConcepts(concept['description'], concepts_by_id, group_page)
+
     # Sections of the accordion; their ids are also the URL fragments that open them
     sections = []
-    order = 'alphabet' if request.args.get('order') == 'alphabet' else 'group'
     if order == 'alphabet':
         # Groups are only headings, so they are not listed among the concepts
         for concept in sorted((c for c in concept_list if not c['isGroup']),

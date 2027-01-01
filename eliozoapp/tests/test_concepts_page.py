@@ -16,7 +16,8 @@ eliozo:TRM_PrimeNumbers a eliozo:Concept ; eliozo:conceptID "TRM_PrimeNumbers"@e
     eliozo:termLT "Pirminiai skaičiai"@lt ; eliozo:descEN "If $1<b<p$, then"@en ;
     eliozo:descLV "Apraksts"@lv ; eliozo:descLT "Aprašymas"@lt .
 eliozo:TRM_GCD a eliozo:Concept ; eliozo:conceptID "TRM_GCD"@en ;
-    eliozo:sorter_L1 2 ; eliozo:sorter_L2 6 ; eliozo:termLV "LKD"@lv ; eliozo:termEN "GCD"@en .
+    eliozo:sorter_L1 2 ; eliozo:sorter_L2 6 ; eliozo:termLV "LKD"@lv ; eliozo:termEN "GCD"@en ;
+    eliozo:descEN "See TRM_PrimeNumbers, TRM_Sets. Not TRM_Missing."@en ; eliozo:descLV "Sk. TRM_PrimeNumbers."@lv .
 eliozo:LV.AMO.2011.7.1 a eliozo:Problem ; eliozo:problemID "LV.AMO.2011.7.1" ;
     eliozo:problemTextHtml "<p>Teksts</p>"@lv ; eliozo:statementConcept eliozo:TRM_PrimeNumbers ;
     eliozo:problemSolution eliozo:SOLN.LV.AMO.2011.7.1.SUB1 .
@@ -52,7 +53,7 @@ def _sections(client, lang, url='/concepts'):
     assert 'panel-collapse collapse in' not in html      # all closed initially
     parts = re.split(r'<div class="panel panel-default" id="([^"]+)">', html)[1:]
     return [(section, re.search(r'<h3 class="problem">(.*?)</h3>', part, re.S).group(1),
-             [_title(cell) for cell in re.findall(r'<tr class="(?:odd|even)">\s*<td>(.*?)</td>', part, re.S)])
+             [_title(cell) for cell in re.findall(r'<tr class="(?:odd|even)"[^>]*>\s*<td>(.*?)</td>', part, re.S)])
             for section, part in zip(parts[::2], parts[1::2])]
 
 
@@ -64,7 +65,7 @@ def _rows(client, lang, url='/concepts'):
     html = response.get_data(as_text=True)
     headers = re.findall(r'<th>(.*?)</th>', html)[:2]
     rows = [re.findall(r'<td>(.*?)</td>', row, re.S)
-            for row in re.findall(r'<tr class="(?:odd|even)">(.*?)</tr>', html, re.S)]
+            for row in re.findall(r'<tr class="(?:odd|even)"[^>]*>(.*?)</tr>', html, re.S)]
     assert all(len(row) == len(headers) == 2 for row in rows)
     return headers, rows
 
@@ -92,6 +93,22 @@ def test_concepts_by_letter(client):
     assert _sections(client, 'en', url) == [('G', 'G', ['GCD']), ('P', 'P', ['Prime numbers'])]
     assert _sections(client, 'lv', url) == [
         ('L', 'L', ['LKD (GCD)']), ('P', 'P', ['Pirmskaitļi (Prime numbers)'])]
+
+
+@pytest.mark.parametrize('lang, url, description', [
+    ('en', '/concepts', 'See <a href="#TRM_PrimeNumbers">Prime numbers</a>, <a href="#TRM_Sets">Sets</a>. Not TRM_Missing.'),
+    ('lv', '/concepts', 'Sk. <a href="#TRM_PrimeNumbers">Pirmskaitļi</a>.'),
+    # Groups are not in the alphabetical list
+    ('en', '/concepts?order=alphabet',
+     'See <a href="#TRM_PrimeNumbers">Prime numbers</a>, <a href="/concepts#TRM_Sets">Sets</a>. Not TRM_Missing.'),
+    ('en', '/concepts?order=alphabet&solutions=1',
+     'See <a href="#TRM_PrimeNumbers">Prime numbers</a>, <a href="/concepts?solutions=1#TRM_Sets">Sets</a>. Not TRM_Missing.'),
+])
+def test_concept_ids_in_descriptions_are_links(client, lang, url, description):
+    _, rows = _rows(client, lang, url)
+    gcd = next(row[0] for row in rows if 'GCD' in _title(row[0]))
+    assert '<small>%s</small>' % description in gcd
+    assert client.get(url).get_data(as_text=True).count('id="TRM_PrimeNumbers"') == 1      # the target of the link
 
 
 def test_order_buttons(client):
