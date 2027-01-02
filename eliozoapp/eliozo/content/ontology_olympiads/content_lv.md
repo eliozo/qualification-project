@@ -8,7 +8,7 @@ vienai no tās **kārtām** (gadam vai posmam). Skatīt arī
 |---|---|
 | Klase | `eliozo:Olympiad` |
 | Uzdevuma īpašība | `eliozo:olympiad`, vērtība ir ID kā **teksts**, piem., `"LV.AMO"` |
-| Apjoms | 17 olimpiādes |
+| Apjoms | 18 olimpiādes |
 | Pārlūkot | [Arhīvs > Olimpiādes](/olympiads) |
 
 ## Īpašības
@@ -54,6 +54,7 @@ matemātikas olimpiādes 7. klases 4. uzdevums.
 | `EE.LO` | Igaunijas olimpiādes noslēguma kārta |
 | `EE.TST` | Igaunijas atlases sacensības |
 | `WW.IMOSHL` | Starptautiskā matemātikas olimpiāde (IMO), īsais saraksts |
+| `WW.EGMO` | Eiropas meiteņu matemātikas olimpiāde (EGMO) |
 
 ## Piemēri
 

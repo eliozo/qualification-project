@@ -8,7 +8,7 @@ kodu) ir vienam jos **turui** (metams arba etapui). Žr. taip pat
 |---|---|
 | Klasė | `eliozo:Olympiad` |
 | Uždavinio savybė | `eliozo:olympiad`, reikšmė yra ID kaip **tekstas**, pvz., `"LV.AMO"` |
-| Apimtis | 17 olimpiadų |
+| Apimtis | 18 olimpiadų |
 | Naršyti | [Archyvas > Olimpiados](/olympiads) |
 
 ## Savybės
@@ -55,6 +55,7 @@ atvirosios matematikos olimpiados 7 klasės 4 uždavinys.
 | `EE.LO` | Estijos matematikos olimpiados finalinis turas |
 | `EE.TST` | Estijos atrankos varžybos |
 | `WW.IMOSHL` | Tarptautinė matematikos olimpiada (IMO), trumpasis sąrašas |
+| `WW.EGMO` | Europos merginų matematikos olimpiada (EGMO) |
 
 ## Pavyzdžiai
 

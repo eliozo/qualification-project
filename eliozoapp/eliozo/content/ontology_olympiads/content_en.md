@@ -8,7 +8,7 @@ a code) and to one of its **events** (a year or a round). See also the
 |---|---|
 | Class | `eliozo:Olympiad` |
 | Problem property | `eliozo:olympiad`, value is the ID as **text**, e.g. `"LV.AMO"` |
-| Size | 17 olympiads |
+| Size | 18 olympiads |
 | Browse | [Archive > Olympiads](/olympiads) |
 
 ## Properties
@@ -54,6 +54,7 @@ grade 7 of the Latvian Open Olympiad in 2019.
 | `EE.LO` | Estonian Mathematical Olympiad, Final Round |
 | `EE.TST` | Estonian Team Selection Test |
 | `WW.IMOSHL` | International Mathematical Olympiad (IMO), Shortlist |
+| `WW.EGMO` | European Girls' Mathematical Olympiad (EGMO) |
 
 ## Examples
 

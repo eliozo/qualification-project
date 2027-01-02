@@ -32,7 +32,7 @@ def getOlympiads():
         if 'olympiadCountry' in rr:
             country = rr['olympiadCountry']['value']
 
-        if olympiadCode not in ['AMO', 'NOL', 'SOL', 'VOL', 'TST', 'IMOSHL']:
+        if olympiadCode not in ['AMO', 'NOL', 'SOL', 'VOL', 'TST', 'IMOSHL', 'EGMO']:
             continue
 
         if olympiadCode == 'TST' and country != 'LV':
